@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<!-- © 2026 Caroline Flessa. All rights reserved. See LICENSE. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<title>Trial Terms: negotiation prep for clinical data and R&D deals</title>
+<style>
+  :root{
+    --navy:#0e3551; --navy2:#0a2840; --navy3:#1a4f76;
+    --ink:#0e3551; --text:#37516a; --muted:#6c7d8d;
+    --teal:#14adc6; --teal2:#0f8ea3; --teal-soft:#e3f5f8; --orange:#ff7b00;
+    --gold:#0f8ea3; --gold-soft:#7fe0ee;
+    --paper:#f3f7fb; --card:#ffffff; --line:#e3eaf1; --line-2:#d3dde6;
+    --rose:#b21e30; --rose-bg:#fbe7ea;
+    --green:#178048; --green-bg:#e4f6ec;
+    --teal-bg:#e3f5f8; --amber-bg:#fdf1d8;
+    --violet:#574a92; --violet-bg:#eeebf7;
+    --serif:"Sora","Inter",system-ui,sans-serif;
+    --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--text);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  button{font-family:var(--sans);cursor:pointer}
+  input,select,textarea{font-family:var(--sans)}
+
+  header.top{background:var(--ink);color:#fff}
+  .top-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:11px}
+  .mark{width:40px;height:40px;border-radius:9px;background:#fff;display:grid;place-items:center;color:var(--ink);font-family:var(--serif);font-weight:700;font-size:21px}
+  .brand h1{font-family:var(--serif);font-size:20px;margin:0;letter-spacing:.2px;color:#fff}
+  .brand p{margin:0;font-size:12px;color:#a9b2c6}
+  .navbtns{display:flex;gap:6px;flex-wrap:wrap}
+  .nav{border:1px solid #39456a;background:transparent;color:#cdd4e4;border-radius:8px;padding:6px 12px;font-size:13px;font-weight:600}
+  .nav:hover{background:#26314f}
+  .nav.active{background:var(--gold-soft);color:var(--ink);border-color:var(--gold-soft)}
+
+  .hero{background:linear-gradient(180deg,#1a2742,#15203a);color:#fff;border-bottom:1px solid #2a3756}
+  .hero .wrap{padding:30px 20px 34px}
+  .hero .kicker{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-soft);margin:0 0 8px}
+  .hero h2{font-family:var(--serif);font-size:30px;line-height:1.15;margin:0 0 10px;max-width:20ch}
+  .hero p{margin:0;color:#bcc4d6;max-width:62ch;font-size:15px}
+
+  main{padding:26px 0 10px}
+  .eyebrow{font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin:0 0 6px}
+  h3.sec{font-family:var(--serif);font-size:22px;color:var(--ink);margin:0 0 6px}
+  .lede{color:var(--muted);max-width:64ch;margin:0 0 18px}
+
+  .examples{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+  .exbtn{border:1px solid var(--line-2);background:var(--card);border-radius:10px;padding:11px 15px;text-align:left;display:flex;flex-direction:column;gap:1px;min-width:210px}
+  .exbtn:hover{border-color:var(--gold);background:#fffdf6}
+  .exbtn b{font-size:13.5px;color:var(--ink)}
+  .exbtn span{font-size:11.5px;color:var(--muted)}
+
+  label.f{display:block;margin-bottom:13px}
+  label.f > span{display:block;font-size:13px;font-weight:600;color:#373f50;margin-bottom:5px}
+  .mini > span{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-bottom:4px}
+  input[type=text],select,textarea{width:100%;border:1px solid var(--line-2);border-radius:9px;padding:9px 11px;font-size:14px;background:#fff;color:var(--text)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ink)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px}
+  @media(max-width:620px){.grid2{grid-template-columns:1fr}}
+
+  .footing{border-radius:12px;background:var(--ink);color:#fff;padding:16px;margin-top:6px}
+  .footing .lbl{display:flex;align-items:center;gap:7px;font-weight:700;font-size:13.5px;margin-bottom:11px}
+  .footing label.f > span{color:#bcc4d6}
+  .footing input{background:#26314f;border-color:#39456a;color:#fff}
+  .footing input:focus{border-color:var(--gold-soft)}
+  .seg{display:flex;gap:5px}
+  .seg button{width:30px;height:30px;border-radius:7px;border:0;font-size:12px;font-weight:700;background:#33405f;color:#aab2c6}
+  .seg button.on{background:var(--gold-soft);color:var(--ink)}
+
+  .cta{background:var(--gold);color:#fff;border:0;border-radius:10px;padding:11px 20px;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px}
+  .cta:hover{background:#a87c24}
+  .cta.dark{background:var(--ink)} .cta.dark:hover{background:#26314f}
+  .ghost{background:#fff;border:1px solid var(--line-2);color:var(--text);border-radius:9px;padding:8px 13px;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:7px}
+  .ghost:hover{background:#f2eee5}
+  .note{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:13px}
+  .linklike{background:none;border:0;color:var(--gold);font-size:12.5px;font-weight:600;text-decoration:underline;padding:0}
+
+  .view{display:none}.view.show{display:block}
+  .page{display:none}.page.show{display:block}
+
+  /* issue card */
+  .issue{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:14px 15px;margin-bottom:12px}
+  .issue-head{display:flex;align-items:center;gap:10px}
+  .iname{flex:1;font-family:var(--serif);font-size:16px;font-weight:600;color:var(--ink);border:0;border-bottom:1px solid transparent;padding:2px 0}
+  .iname:focus{border-bottom-color:var(--ink)}
+  .tag{font-size:10.5px;font-weight:700;border-radius:999px;padding:3px 8px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+  .tag.ai{background:var(--violet-bg);color:var(--violet)}
+  .del{border:0;background:none;color:#cfcabb;font-size:17px;line-height:1;padding:0 2px}.del:hover{color:var(--rose)}
+  .prio{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;margin-top:10px}
+  .barblock{flex:1;min-width:170px}
+  .barrow{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+  .barrow .who{width:36px;font-size:11px;font-weight:600;color:var(--muted)}
+  .barseg{display:flex;gap:4px;flex:1}
+  .barseg i{height:7px;flex:1;border-radius:3px;background:#e4dfd3}
+  .barseg.you i.on{background:var(--ink)}
+  .barseg.them i.on{background:var(--gold)}
+  .step-mini{display:flex;align-items:center;gap:4px}
+  .step-mini .who{font-size:10.5px;color:#9a9ba1;width:30px}
+  .step-mini button{width:19px;height:19px;border-radius:5px;border:0;font-size:10.5px;font-weight:600;background:#eee9dd;color:#7c7d82}
+  .step-mini button.on{background:var(--ink);color:#fff}
+  .rowflags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+  .trial{border:0;border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:600;background:#eee9dd;color:#6c7d8d;display:inline-flex;align-items:center;gap:5px}
+  .trial.on{background:var(--ink);color:#fff}
+  .dtl-toggle{background:none;border:0;color:var(--muted);font-size:11.5px;font-weight:600;text-decoration:underline;padding:0}
+  .sig{font-size:11.5px;border-radius:7px;padding:4px 9px;display:inline-flex;gap:6px;align-items:flex-start}
+  .sig.amber{background:var(--amber-bg);color:#9a6b12}.sig.slate{background:#eef0f3;color:#37516a}
+  .detail{display:none;margin-top:11px;padding-top:11px;border-top:1px solid #f1ede3}
+  .detail.open{display:block}
+
+  .addbtn{border:0;background:none;color:var(--muted);font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px;margin-top:2px}
+  .addbtn:hover{color:var(--ink)}
+  .lens{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1px solid var(--line);background:#f5f2ea;border-radius:10px;padding:11px 13px;margin:16px 0}
+  .toggle{border:0;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;display:inline-flex;gap:5px;align-items:center}
+  .toggle.on{background:var(--green-bg);color:var(--green)}.toggle.off{background:#e6e2d6;color:#73757c}
+
+  .fold{border:1px solid var(--line);background:var(--card);border-radius:12px;margin-top:14px;overflow:hidden}
+  .fold > .head{width:100%;display:flex;align-items:center;justify-content:space-between;padding:13px 16px;background:none;border:0;font-size:13.5px;font-weight:600;color:var(--ink)}
+  .fold .body{padding:2px 16px 16px;border-top:1px solid #f1ede3;display:none}
+  .fold.open .body{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px}
+  @media(max-width:620px){.fold.open .body{grid-template-columns:1fr}}
+  .chev{transition:transform .15s;color:#b9b4a6}.fold.open .chev{transform:rotate(90deg)}
+
+  .analyze-bar{border-top:1px solid var(--line);margin-top:22px;padding-top:18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .results{margin-top:18px;display:flex;flex-direction:column;gap:14px}
+  .panel{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:15px}
+  .panel.amber{border-color:#ecd9a6;background:var(--amber-bg)}
+  .panel.shadow{border-color:#cdc6e3;background:#f4f1fa}
+  .panel h4{margin:0 0 9px;font-size:13px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:7px}
+  .panel p,.panel li{font-size:13.5px;color:#37516a;margin:0}
+  .trade{background:#f5f2ea;border-radius:9px;padding:9px 11px;margin-top:7px}
+  .ptag{font-size:10px;font-weight:700;border-radius:5px;padding:2px 6px;background:#ece7da;color:#7c6a3e;margin-left:6px}
+  .sub{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#9a9ba1}
+  .confbar{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted)}
+  ul.clean{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:7px}
+  ul.clean li{display:flex;gap:8px;font-size:13.5px}
+  ul.clean li::before{content:"›";color:var(--gold);font-weight:700}
+  .copybtn{border:1px solid var(--line-2);background:#fff;border-radius:9px;padding:8px 13px;font-size:13px;font-weight:600;color:var(--text);display:inline-flex;gap:6px;align-items:center}
+  .copybtn:hover{background:#f2eee5}
+  .err{background:var(--rose-bg);border:1px solid #e6cfc9;color:var(--rose);border-radius:9px;padding:10px 13px;font-size:13px;margin-top:14px}
+
+  /* method + about + gov */
+  .page h3.sec{margin-bottom:4px}
+  .src{font-size:12.5px;color:var(--muted);margin:0 0 18px}
+  .cards3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px}
+  @media(max-width:720px){.cards3{grid-template-columns:1fr}}
+  .cards2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+  @media(max-width:680px){.cards2{grid-template-columns:1fr}}
+  .pcard{border:1px solid var(--line);background:var(--card);border-radius:11px;padding:15px}
+  .pcard h5{margin:0 0 6px;font-size:14.5px;color:var(--ink)}
+  .pcard p{margin:0;font-size:13px;color:#454a53}
+  .pcard .tagrow{margin-top:9px}
+  .badge{font-size:10.5px;font-weight:700;border-radius:6px;padding:3px 7px}
+  .badge.yes{background:var(--teal-bg);color:var(--teal)} .badge.shadow{background:var(--violet-bg);color:var(--violet)} .badge.work{background:var(--amber-bg);color:#9a6b12}
+  .about{max-width:70ch}
+  .about p{font-size:14.5px;color:#3a4150;margin:0 0 14px}
+  .about .byline{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:13px;margin-top:4px}
+  .about .byline b{color:var(--ink);font-weight:600}
+
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:18px 0}
+  footer p{margin:0;font-size:12px;color:#9a9ba1}
+  /* ---- refinement layer: motion, depth, focus, print ---- */
+  body{text-rendering:optimizeLegibility}
+  ::selection{background:rgba(20,173,198,.22)}
+  .hero h2,h3.sec{letter-spacing:-.01em}
+  a,button,.nav,.exbtn,.choicecard,.pcard,.cta,.ghost,.copybtn,input,select,textarea,.fold>.head{transition:background-color .18s ease,border-color .18s ease,color .18s ease,box-shadow .2s ease,transform .12s ease}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(20,173,198,.14)}
+  .cta:active,.ghost:active,.copybtn:active,.nav:active{transform:translateY(1px)}
+  .pcard,.issue,.scorecard{box-shadow:0 1px 2px rgba(21,32,58,.04)}
+  .exbtn{box-shadow:0 1px 2px rgba(21,32,58,.05)}
+  .exbtn:hover{transform:translateY(-2px);box-shadow:0 12px 24px -14px rgba(21,32,58,.30)}
+  .choicecard:hover{transform:translateY(-1px)}
+  .cta{box-shadow:0 1px 2px rgba(21,32,58,.12)}
+  .cta:hover{box-shadow:0 10px 20px -12px rgba(20,173,198,.55)}
+  .pcard:hover{border-color:var(--line-2)}
+  .hero{position:relative}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold-soft) 45%,var(--gold-soft) 55%,transparent);opacity:.45}
+  @media (prefers-reduced-motion:reduce){*{transition:none !important;scroll-behavior:auto !important}}
+  @media print{
+    header.top,.navbtns,.examples,.analyze-bar,.danger,.copybtn,#aiPanel,.exbtn{display:none !important}
+    body{background:#fff;color:#000}
+    .hero{background:#fff;border:0}
+    .hero .kicker{color:#9a6b12}.hero h2,.hero p{color:#000}.hero::after{display:none}
+    .panel,.pcard,.issue,.scorecard,.fold{border-color:#bbb !important;box-shadow:none !important;break-inside:avoid}
+    main{padding-top:8px}
+  }
+  /* strategic matrix panel */
+  .qpanel{border:1px solid var(--line);background:linear-gradient(180deg,#ffffff,#fcfbf6);border-radius:14px;padding:15px 16px 13px;margin:2px 0 16px;box-shadow:0 10px 26px -20px rgba(21,32,58,.5)}
+  .qhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+  .qtitle{font-family:var(--serif);font-size:16px;color:var(--ink);letter-spacing:-.01em}
+  .qsub{font-size:12px;color:var(--muted);max-width:54ch;margin-top:2px;line-height:1.45}
+  .qcount{font-size:11px;color:var(--muted);white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:3px 10px;align-self:center}
+  .qchart svg{width:100%;height:auto;display:block;max-width:520px;margin:0 auto}
+  .qlegend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:8px;font-size:11.5px;color:var(--text);justify-content:center}
+  .qlegend span{display:inline-flex;align-items:center;gap:6px}
+  .qlegend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+  .ql.tl{background:#1f2c4d}.ql.tr{background:var(--gold)}.ql.br{background:#356b54}.ql.bl{background:#9aa0ab}
+  .qread{font-size:12.5px;color:var(--ink);background:rgba(20,173,198,.09);border:1px solid var(--gold-soft);border-radius:9px;padding:9px 12px;margin-top:11px;line-height:1.45}
+  .qread b{color:var(--ink)}
+  .qkey{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:6px 16px;margin-top:11px;font-size:11.5px;color:var(--text)}
+  .qkey .it{display:flex;align-items:center;gap:8px;min-width:0}
+  .qkey .b{flex:0 0 auto;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+  .qkey .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+  /* ---- palette + polish aligned with AE console ---- */
+  body{background:linear-gradient(180deg,#f3f7fb,#e9f0f6);min-height:100vh}
+  header.top{background:linear-gradient(125deg,var(--navy2),var(--navy) 60%,var(--navy3))}
+  .mark{background:linear-gradient(135deg,#34c4da,var(--teal) 55%,var(--teal2));color:#fff;box-shadow:0 6px 16px rgba(20,173,198,.4)}
+  .hero{background:radial-gradient(1100px 280px at 82% -45%,rgba(20,173,198,.32),transparent),linear-gradient(125deg,var(--navy2),var(--navy) 58%,var(--navy3));border-bottom:0;position:relative}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--orange));opacity:1}
+  .nav.active{background:var(--gold-soft);color:var(--navy);border-color:var(--gold-soft)}
+  .cta,.cta.dark{background:linear-gradient(135deg,var(--navy3),var(--navy));box-shadow:0 1px 2px rgba(14,53,81,.16)}
+  .cta:hover,.cta.dark:hover{filter:brightness(1.12);box-shadow:0 12px 24px -12px rgba(20,173,198,.55)}
+  ::selection{background:rgba(20,173,198,.22)}
+  input:focus,select:focus,textarea:focus{box-shadow:0 0 0 3px rgba(20,173,198,.16)}
+  a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline-color:var(--teal)}
+  .exbtn:hover{border-color:var(--teal);background:#f3fbfc;box-shadow:0 12px 24px -14px rgba(14,53,81,.30)}
+  .qpanel{box-shadow:0 12px 30px -22px rgba(14,53,81,.5)}
+  .qread{background:rgba(20,173,198,.09);border-color:var(--teal-soft)}
+  .ql.tl{background:#0e3551}.ql.tr{background:#ff7b00}.ql.br{background:#178048}.ql.bl{background:#94a3b1}
+  .pcard:hover{border-color:var(--teal)}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-row">
+    <div class="brand">
+      <div class="mark">T</div>
+      <div>
+        <h1>Trial Terms</h1>
+        <p>Negotiation prep for clinical data &amp; R&amp;D deals</p>
+      </div>
+    </div>
+    <div class="navbtns">
+      <button class="nav active" data-nav="tool">Prepare</button>
+      <button class="nav" data-nav="method">Method</button>
+      <button class="nav" data-nav="gov">Governance</button>
+      <button class="nav" data-nav="about">About</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">Decision matrix · negotiation tool · responsible-AI proof of concept, mapped to FDA principles</p>
+    <h2>Walk into a vendor, CRO, or offer conversation already knowing where the deal lives.</h2>
+    <p>A negotiation matrix built for the clinical research world. Score what matters to you and to the other side, find the trades, plan for their anchor, and get a prep brief. One person uses it, and it is built to protect your position while still landing a deal the other side will keep. Built on Getting to YES and the Shadow Negotiation.</p>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <!-- ============ TOOL ============ -->
+  <section class="page show" id="page-tool">
+
+    <div class="view show" id="view-setup">
+      <p class="eyebrow">See it work in one click</p>
+      <h3 class="sec">Load a worked example</h3>
+      <p class="lede">Two real clinical-research deals, pre-filled. Open one, then jump straight to the matrix and read it.</p>
+      <div class="examples">
+        <button class="exbtn" data-ex="edc"><b>EDC / eCOA vendor contract</b><span>Single-user · you estimate the vendor</span></button>
+        <button class="exbtn" data-ex="cro"><b>Sponsor ↔ CRO data alignment</b><span>Best fit for the two-party version</span></button>
+        <button class="exbtn" data-ex="ai"><b>Clinical AI tool procurement</b><span>Single-user · AI governance in the deal</span></button>
+      </div>
+
+      <p class="eyebrow" style="margin-top:8px">Or start from scratch · step 1, your footing</p>
+      <h3 class="sec">Set the table</h3>
+      <p class="lede">The first rule across every framework here: negotiate from choice, not fear. Name what you walk to if this falls through.</p>
+
+      <label class="f"><span>What are you negotiating?</span>
+        <select id="type">
+          <option>EDC / eCOA platform contract</option>
+          <option>Sponsor ↔ CRO scope &amp; data responsibilities</option>
+          <option>Clinical data / AI tool procurement</option>
+          <option>Data transfer / data-sharing agreement</option>
+          <option>Decentralized trial / wearable data vendor SLA</option>
+          <option>Internal data standards / governance alignment</option>
+          <option>Consulting scope &amp; rate (clinical data)</option>
+          <option>Job offer / compensation (clinical data leadership)</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <div class="grid2">
+        <label class="f"><span>Your side (optional)</span><input type="text" id="myRole" placeholder="e.g. sponsor-side clinical data lead"></label>
+        <label class="f"><span>Their side (optional)</span><input type="text" id="otherParty" placeholder="e.g. EDC vendor"></label>
+      </div>
+      <label class="f"><span>Situation in a sentence or two (optional)</span><textarea id="description" rows="2" placeholder="What's the deal, and what matters to you going in?"></textarea></label>
+
+      <div class="footing">
+        <div class="lbl">◆ Your footing</div>
+        <label class="f"><span>Your best alternative, the move you make if this deal dies</span><input type="text" id="batna" placeholder="e.g. shortlist a second vendor already in evaluation"></label>
+        <div style="margin-bottom:11px">
+          <span style="display:block;font-size:13px;color:#bcc4d6;margin-bottom:6px">How strong is that alternative?</span>
+          <div class="seg" id="batnaSeg"></div>
+        </div>
+        <label class="f" style="margin-bottom:0"><span>Other vendors, candidates, or options in play (drops the scarcity mindset)</span><input type="text" id="otherOptions" placeholder="e.g. two other platforms still viable"></label>
+      </div>
+
+      <button class="cta dark" id="toMatrix" style="margin-top:18px">Build the matrix →</button>
+      <p class="note">🔒 Your figures stay in this browser session. Nothing is saved or shared.</p>
+    </div>
+
+    <div class="view" id="view-matrix">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:8px">
+        <div>
+          <p class="eyebrow">Step 2 · interests, not positions</p>
+          <h3 class="sec" id="matrixTitle">Build the matrix</h3>
+        </div>
+        <button class="ghost" id="suggest">✦ Suggest issues with AI</button>
+      </div>
+
+      <div class="lens">
+        <div style="display:flex;gap:10px;align-items:flex-start">
+          <span style="font-size:17px">🤝</span>
+          <div>
+            <div style="font-size:13.5px;font-weight:600;color:var(--ink)">Fairness lens</div>
+            <div style="font-size:12px;color:var(--muted)">When on, it flags when your asks are so one-sided the other side has nowhere to land, the overreach that can sink a deal you would otherwise win.</div>
+          </div>
+        </div>
+        <button class="toggle on" id="fairnessToggle">✓ On</button>
+      </div>
+
+      <div class="qpanel">
+        <div class="qhead">
+          <div>
+            <div class="qtitle">Strategic matrix</div>
+            <div class="qsub">Every issue plotted by how much it matters to each side. Where it lands tells you what to do with it: push, trade away, fight for, or let go.</div>
+          </div>
+          <div class="qcount" id="qCount"></div>
+        </div>
+        <div id="qChart" class="qchart"></div>
+        <div id="qRead" class="qread" hidden></div>
+        <div class="qlegend">
+          <span><i class="ql tl"></i>Push, your wins</span>
+          <span><i class="ql tr"></i>Core negotiation</span>
+          <span><i class="ql br"></i>Trade away, goodwill</span>
+          <span><i class="ql bl"></i>Low stakes</span>
+        </div>
+        <div id="qKey" class="qkey"></div>
+      </div>
+      <div id="issues"></div>
+      <button class="addbtn" id="addIssue">＋ Add an issue</button>
+
+      <div class="fold" id="approachFold">
+        <button class="head"><span>⚓ Their anchor, your opening, and the shadow</span><span class="chev">›</span></button>
+        <div class="body">
+          <label class="mini f"><span>Their likely first offer (the anchor to defuse)</span><input type="text" id="theirAnchor"></label>
+          <label class="mini f"><span>Your curious question before you counter (take a beat)</span><input type="text" id="curiosity" placeholder="e.g. walk me through how you scoped that"></label>
+          <label class="mini f"><span>Your counter-anchor</span><input type="text" id="counterAnchor"></label>
+          <label class="mini f"><span>How you signal you are a collaborator, from the start</span><input type="text" id="collaboratorSignal"></label>
+          <label class="mini f"><span>A power move you expect against you, and your turn</span><input type="text" id="powerMove" placeholder="e.g. they question my submission depth → reframe to standards"></label>
+          <label class="mini f"><span>Emotional read, you and them</span><input type="text" id="emotions" placeholder="e.g. me: steady; them: timeline-pressured"></label>
+        </div>
+      </div>
+
+      <div id="err"></div>
+
+      <div class="analyze-bar">
+        <button class="cta" id="analyze">⚖ Read the matrix</button>
+        <span id="needmore" style="font-size:13px;color:var(--muted)">Add at least two named issues first.</span>
+        <button class="linklike" id="aiLink" style="margin-left:auto">Connect AI (optional)</button>
+      </div>
+
+      <div id="aiPanel" style="display:none;border:1px dashed var(--line-2);border-radius:11px;padding:13px;margin-top:12px;background:#fff">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:9px">The tool works fully without AI. To switch on a live read, paste your own Anthropic key. Keys typed into any web page are visible in the browser, so use one with a low cap and treat this as your session only. Held in memory, never saved. <b id="aimode" style="color:var(--rose)">Guided mode</b></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <input type="text" id="apikey" placeholder="sk-ant-... (optional)" autocomplete="off" spellcheck="false" style="flex:1;min-width:200px">
+          <button class="ghost" id="aiconnect">Use my key</button>
+        </div>
+      </div>
+
+      <p style="font-size:11.5px;color:var(--muted);margin-top:12px;max-width:72ch">Intended use: advisory negotiation prep only. Not medical, legal, or financial advice, and not a regulated device. You make every decision. See the Governance tab for the full scope and limits.</p>
+
+      <div class="results" id="results"></div>
+    </div>
+  </section>
+
+  <!-- ============ METHOD ============ -->
+  <section class="page" id="page-method">
+    <p class="eyebrow">What it runs on</p>
+    <h3 class="sec">The method</h3>
+    <p class="src">Three sources, applied to clinical-research deals. Summarized in plain terms; read the books for the full treatment.</p>
+
+    <h5 style="font-family:var(--serif);font-size:16px;color:var(--ink);margin:0 0 10px">Getting to YES <span style="font-weight:400;font-size:12px;color:var(--muted)">by Fisher and Ury, Harvard Negotiation Project</span></h5>
+    <div class="cards2" style="margin-bottom:22px">
+      <div class="pcard"><h5>Separate the people from the problem</h5><p>Be warm with the vendor or hiring manager and firm on the terms. Do not let friction with a person become part of the deal.</p></div>
+      <div class="pcard"><h5>Interests, not positions</h5><p>A position is what they ask for. An interest is why. A vendor protecting recurring revenue and you protecting data ownership can still find a structure that holds.</p></div>
+      <div class="pcard"><h5>Options for mutual gain</h5><p>Generate several possible deals before you choose. Phased scope, trial periods, and volume terms are options you invent, not concessions you lose.</p></div>
+      <div class="pcard"><h5>Objective criteria</h5><p>Anchor to a fair standard: market rate, CDISC conformance, validation requirements, precedent. That turns a contest of wills into a question of what is reasonable.</p></div>
+    </div>
+
+    <h5 style="font-family:var(--serif);font-size:16px;color:var(--ink);margin:0 0 10px">The Shadow Negotiation <span style="font-weight:400;font-size:12px;color:var(--muted)">by Kolb and Williams</span></h5>
+    <p style="font-size:13.5px;color:#454a53;max-width:70ch;margin:0 0 13px">Every deal runs on two tracks. One is the substance. The other is the quiet contest over power and positioning, where the other side decides how much weight to give you before they engage with your points. This track is pervasive when you are underestimated or when timeline pressure is being used against you.</p>
+    <div class="cards3" style="margin-bottom:13px">
+      <div class="pcard"><h5>Power moves</h5><p>Get a reluctant party to engage: raise the cost of no deal, make the value of yes concrete, bring in a voice they respect.</p></div>
+      <div class="pcard"><h5>Process moves</h5><p>Set the stage before substance: who is in the room, the agenda, the timing, the framing. Fix a bad frame first.</p></div>
+      <div class="pcard"><h5>Appreciative moves</h5><p>Keep them engaged: acknowledge their constraints, ask real questions, hold a collaborative tone.</p></div>
+    </div>
+    <ul class="clean" style="max-width:72ch;margin-bottom:22px">
+      <li><b>Turn a power move, do not absorb it.</b> Name it, correct the framing, redirect to the issue, or use light humor. Pick the lightest one that works.</li>
+      <li><b>Reframe a competence jab into the adjacent strength.</b> If they poke a gap, acknowledge it briefly and point to the nearby thing you are strong at, then return to terms.</li>
+      <li><b>Do not negotiate against yourself.</b> Decide your number before the room can shrink it. The quietest move is the one you make against yourself.</li>
+    </ul>
+
+    <h5 style="font-family:var(--serif);font-size:16px;color:var(--ink);margin:0 0 10px">Workshop playbook <span style="font-weight:400;font-size:12px;color:var(--muted)">from Prof. Areen, Harvard Ed Portal</span></h5>
+    <ul class="clean" style="max-width:72ch">
+      <li>Handle the anchor. Take a beat, ask a curious question, then counter-anchor. Never rush to validate their first offer.</li>
+      <li>Use a trial period for untested terms, then adopt if they hold.</li>
+      <li>Take your time, say no to a lowball clearly and kindly, and be ready to walk without burning the bridge.</li>
+      <li>Carry empathy and assertiveness together, and play the long game.</li>
+    </ul>
+  </section>
+
+  <!-- ============ GOVERNANCE ============ -->
+  <section class="page" id="page-gov">
+    <p class="eyebrow">Responsible AI, mapped to FDA thinking</p>
+    <h3 class="sec">How this is governed</h3>
+    <p class="src">Built to mirror the principles in the FDA's current AI guidances. Those guidances are listed at the foot of this page; several are still draft and non-binding as of June 2026.</p>
+
+    <div style="border:1px solid #ecd9a6;background:var(--amber-bg);border-radius:12px;padding:15px;margin-bottom:18px">
+      <h5 style="margin:0 0 6px;font-size:14px;color:var(--ink)">Scope, stated plainly</h5>
+      <p style="margin:0;font-size:13.5px;color:#37516a">This is an operational decision-support aid for negotiation prep. It is not a medical device or software as a medical device, and it does not generate data to support a regulatory decision about a drug's safety, effectiveness, or quality. The FDA's AI guidances therefore do not legally bind it. It follows their principles by choice. Calling a tool "FDA compliant" when it sits outside that scope would itself be the failure, so this page maps to the guidances without claiming regulated status.</p>
+    </div>
+
+    <div class="cards2" style="margin-bottom:14px">
+      <div class="pcard"><h5>Context of use</h5><p>It organizes your inputs into a matrix and returns advisory prep: trades, interests, an anchor plan, and framing. Intended user: a person preparing for a business or career negotiation. It does not decide, send, or advise on medicine, law, or finance, and it never touches a regulatory submission.</p></div>
+      <div class="pcard"><h5>Model risk</h5><p>On the FDA's two axes: model influence is low, since the model only advises and a full answer runs with no model at all; decision consequence is low to moderate, since outcomes are business or career, not patient safety. Net model risk is low, so the evidence here is transparency and control, not clinical validation.</p></div>
+    </div>
+
+    <div class="pcard" style="margin-bottom:14px">
+      <h5>Model card</h5>
+      <p style="margin:0 0 5px"><b>Model:</b> Claude (Anthropic), Sonnet class, called only when AI is connected. With no model connected, nothing AI runs.</p>
+      <p style="margin:0 0 5px"><b>Inputs:</b> the text and scores you type. Nothing is stored or used for training.</p>
+      <p style="margin:0 0 5px"><b>Outputs:</b> estimates and suggested framing, labeled as such, with stated confidence and assumptions.</p>
+      <p style="margin:0 0 5px"><b>Performance:</b> none claimed. This is a proof of concept with no validation study.</p>
+      <p style="margin:0"><b>Failure modes:</b> it can be confidently wrong; counterparty estimates are guesses; it can reflect bias in the model's training data.</p>
+    </div>
+
+    <div class="pcard" style="margin-bottom:14px">
+      <h5>Known limitations and bias</h5>
+      <ul class="clean" style="margin-top:6px">
+        <li>Your inputs are self-reported and unverified. A weak alternative scored as strong will tilt the advice.</li>
+        <li>Estimates of the other side are the weakest data and can encode stereotypes. Pressure-test by asking, not assuming.</li>
+        <li>It runs on a general model, not a representative validated dataset, so it carries that model's biases.</li>
+        <li>Guided mode is rule-based templates, not reasoning.</li>
+      </ul>
+    </div>
+
+    <div class="pcard" style="margin-bottom:18px">
+      <h5>Lifecycle</h5>
+      <p>This is a pre-deployment proof of concept with no live performance monitoring. If it were productionized, the FDA's total-product-lifecycle approach would add version control for the model and prompts, output logging with consent, periodic review against real outcomes, a change-control plan for updates in the spirit of a Predetermined Change Control Plan, and bias checks on a representative sample.</p>
+    </div>
+
+    <p class="sub" style="margin-bottom:10px">The controls, mapped</p>
+    <div class="cards2">
+      <div class="pcard"><h5>◉ Transparency</h5><p>Every AI value is labeled an estimate, with confidence, assumptions, and the model card above. Maps to the Transparency for ML-Enabled Devices guiding principles and the documentation step of the credibility framework.</p></div>
+      <div class="pcard"><h5>⚖ Fairness to the absent party</h5><p>The fairness lens flags one-sided positions, so you do not overreach into a deal that will not hold. Adapts the Good Machine Learning Practice focus on bias and representativeness to the side not in the room.</p></div>
+      <div class="pcard"><h5>◆ You stay the decision-maker</h5><p>The AI suggests, you decide, and nothing is auto-sent. Maps to the Good Machine Learning Practice human-AI team principle.</p></div>
+      <div class="pcard"><h5>🔒 Privacy and security</h5><p>Figures stay in the browser session and are never saved. If you connect a key directly in the browser, the tool warns plainly that it is exposed and holds it in memory only. The hosted versions move the key to a server secret.</p></div>
+      <div class="pcard"><h5>⚑ No deception</h5><p>The assistant refuses manipulative tactics like false scarcity or untrue claims. It supports honest, principled negotiation only.</p></div>
+      <div class="pcard"><h5>↺ Contestability</h5><p>Because a full answer runs with no AI, you are never dependent on a model you cannot see or question.</p></div>
+    </div>
+
+    <p class="src" style="margin-top:20px">Guidances referenced, current as of June 2026: Considerations for the Use of AI to Support Regulatory Decision-Making for Drug and Biological Products (FDA draft, Jan 2025); AI-Enabled Device Software Functions: Lifecycle Management and Marketing Submission Recommendations (FDA draft, Jan 2025); Marketing Submission Recommendations for a Predetermined Change Control Plan for AI-Enabled Device Software Functions (FDA final, Dec 2024); Transparency for Machine Learning-Enabled Medical Devices: Guiding Principles (FDA, June 2024); Good Machine Learning Practice for Medical Device Development: Guiding Principles (FDA, Health Canada, MHRA, 2021).</p>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="page" id="page-about">
+    <p class="eyebrow">Why this exists</p>
+    <h3 class="sec">About</h3>
+    <div class="about">
+      <p>I spend my days in clinical data: standards, EDC and eCOA platforms, decentralized and wearable data quality, and the governance that keeps it all inspection-ready. Those projects are full of negotiations, with vendors, with CROs, over data ownership and scope, and the prep usually lives in someone's head or a messy spreadsheet.</p>
+      <p>So I built the prep into a tool. It treats a negotiation like a decision matrix, scores what each side values, and runs the same frameworks I trust, with a responsible-AI layer mapped to the principles in the FDA's current AI guidances, because that is the discipline I bring to data and to AI. It works with no AI at all, and it can run live analysis when you connect a model. The point is to show, not just claim, how I think about AI in the clinical-research world: useful, governed, and honest about its limits.</p>
+      <p>In industry the stakes are not abstract. A single EDC, CRO, or AI-vendor agreement carries data ownership, compliance exposure, and six or seven figures of contract value. Walking in with the trades already mapped and the governance terms protected can move the money and the risk that actually matter, and it does in an afternoon what usually takes a week of scattered prep. The return is better terms, less rework, and a cleaner audit position, from a tool that costs almost nothing to run.</p>
+      <p class="byline">Designed and built by <b>Caroline Flessa, MPH</b>, 2026.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap"><p>A proof of concept built on Getting to YES, the Shadow Negotiation, and a workshop. Guided mode runs with no AI. Negotiation is the work of learning another person.</p><p style="margin-top:6px">Designed and built by <b style="color:var(--text)">Caroline Flessa, MPH</b>, 2026. &nbsp; © 2026 Caroline Flessa.</p></footer>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var state={batnaStrength:3,fairness:true,apiKey:""};
+
+  /* nav */
+  var pages={tool:"#page-tool",method:"#page-method",gov:"#page-gov",about:"#page-about"};
+  $$(".nav[data-nav]").forEach(function(b){b.addEventListener("click",function(){
+    $$(".nav").forEach(function(x){x.classList.remove("active")});b.classList.add("active");
+    $$(".page").forEach(function(p){p.classList.remove("show")});
+    $(pages[b.getAttribute("data-nav")]).classList.add("show");
+    window.scrollTo({top:0,behavior:"smooth"});
+  })});
+
+  /* BATNA strength */
+  var seg=$("#batnaSeg");
+  for(var n=1;n<=5;n++){(function(n){var b=document.createElement("button");b.textContent=n;if(n<=state.batnaStrength)b.className="on";
+    b.addEventListener("click",function(){state.batnaStrength=n;$$("#batnaSeg button").forEach(function(x,i){x.className=(i<n)?"on":""})});seg.appendChild(b)})(n)}
+
+  $("#fairnessToggle").addEventListener("click",function(){state.fairness=!state.fairness;this.className="toggle "+(state.fairness?"on":"off");this.textContent=state.fairness?"✓ On":"✕ Off"});
+  $("#approachFold .head").addEventListener("click",function(){$("#approachFold").classList.toggle("open")});
+
+  /* AI connect */
+  $("#aiLink").addEventListener("click",function(){var p=$("#aiPanel");p.style.display=p.style.display==="none"?"block":"none"});
+  $("#aiconnect").addEventListener("click",function(){var k=$("#apikey").value.trim();if(!k)return;state.apiKey=k;$("#aimode").textContent="AI connected";$("#aimode").style.color="var(--green)";$("#apikey").value="•••• connected";$("#apikey").disabled=true;this.textContent="Connected";});
+
+  /* issues */
+  var issuesEl=$("#issues");
+  function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+  function barRow(cls){var h='<div class="barseg '+cls+'">';for(var i=1;i<=5;i++)h+='<i data-i="'+i+'"></i>';return h+'</div>'}
+  function stepRow(who){var h='<div class="step-mini"><span class="who">'+who+'</span>';for(var i=1;i<=5;i++)h+='<button data-v="'+i+'">'+i+'</button>';return h+'</div>'}
+
+  function bestTrade(pts){
+    if(pts.length<2)return "";
+    var by=pts.slice().sort(function(a,b){return (a.my-a.th)-(b.my-b.th)});
+    var give=by[0],get=by[by.length-1],gd=give.th-give.my,td=get.my-get.th;
+    function q(n){return "\u201c"+n+"\u201d"}
+    if(give!==get&&gd>=1&&td>=1)return "<b>Your strongest trade:</b> give on "+q(give.name)+" (matters more to them) to hold "+q(get.name)+" (matters more to you).";
+    if(gd>=2)return "<b>Cheapest give:</b> "+q(give.name)+" matters more to them than to you. Offer it for goodwill or a point you care about.";
+    if(td>=2)return "<b>Hold firm:</b> "+q(get.name)+" matters more to you and should be easy for them to grant.";
+    return "<b>Priorities line up closely.</b> The real work is in the core quadrant, where both sides score high.";
+  }
+  function quadOf(p){var hy=p.my>3,ht=p.th>3;return hy?(ht?'tr':'tl'):(ht?'br':'bl');}
+  function renderQuadrant(){
+    var host=document.getElementById('qChart'); if(!host)return;
+    var pts=[];
+    $$('.issue',issuesEl).forEach(function(c){var nm=($('.iname',c).value||'').trim(); if(nm)pts.push({my:+c.dataset.my,th:+c.dataset.their,name:nm});});
+    var cnt=document.getElementById('qCount'); if(cnt)cnt.textContent=pts.length?(pts.length+' issue'+(pts.length>1?'s':'')+' plotted'):'';
+    var PX0=46,PX1=344,PY0=18,PY1=270,PW=PX1-PX0,PH=PY1-PY0,xm=PX0+PW/2,ym=PY0+PH/2;
+    var col={tl:'#0e3551',tr:'#ff7b00',bl:'#94a3b1',br:'#178048'};
+    function X(t){return PX0+((t-1)/4)*PW} function Y(m){return PY1-((m-1)/4)*PH}
+    function e2(s){return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+    var seen={};
+    pts.forEach(function(p){var k=p.my+'_'+p.th,i=seen[k]||0;seen[k]=i+1;var st=Math.ceil(i/2),d=(i%2)?1:-1;p.ox=i?d*st*13:0;p.oy=i?-d*st*7:0});
+    var s='<svg viewBox="0 0 360 312" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Strategic negotiation matrix">';
+    s+='<defs><clipPath id="qclip"><rect x="'+PX0+'" y="'+PY0+'" width="'+PW+'" height="'+PH+'" rx="10"/></clipPath>';
+    s+='<filter id="qsh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="1.4" stdDeviation="1.5" flood-color="#0e3551" flood-opacity="0.26"/></filter></defs>';
+    s+='<g clip-path="url(#qclip)">';
+    s+='<rect x="'+PX0+'" y="'+PY0+'" width="'+(PW/2)+'" height="'+(PH/2)+'" fill="rgba(14,53,81,.07)"/>';
+    s+='<rect x="'+xm+'" y="'+PY0+'" width="'+(PW/2)+'" height="'+(PH/2)+'" fill="rgba(255,123,0,.12)"/>';
+    s+='<rect x="'+PX0+'" y="'+ym+'" width="'+(PW/2)+'" height="'+(PH/2)+'" fill="rgba(148,163,177,.10)"/>';
+    s+='<rect x="'+xm+'" y="'+ym+'" width="'+(PW/2)+'" height="'+(PH/2)+'" fill="rgba(23,128,72,.10)"/>';
+    s+='<line x1="'+xm+'" y1="'+PY0+'" x2="'+xm+'" y2="'+PY1+'" stroke="#d6d1c4" stroke-dasharray="3 3"/>';
+    s+='<line x1="'+PX0+'" y1="'+ym+'" x2="'+PX1+'" y2="'+ym+'" stroke="#d6d1c4" stroke-dasharray="3 3"/>';
+    s+='<text x="'+(PX0+9)+'" y="'+(PY0+16)+'" font-size="8.5" letter-spacing="1.2" font-weight="700" fill="#0e3551" opacity=".55">PUSH</text>';
+    s+='<text x="'+(PX1-9)+'" y="'+(PY0+16)+'" text-anchor="end" font-size="8.5" letter-spacing="1.2" font-weight="700" fill="#c25e00" opacity=".85">CORE NEGOTIATION</text>';
+    s+='<text x="'+(PX0+9)+'" y="'+(PY1-9)+'" font-size="8.5" letter-spacing="1.2" font-weight="700" fill="#6c7d8d" opacity=".6">LOW STAKES</text>';
+    s+='<text x="'+(PX1-9)+'" y="'+(PY1-9)+'" text-anchor="end" font-size="8.5" letter-spacing="1.2" font-weight="700" fill="#178048" opacity=".8">TRADE AWAY</text>';
+    s+='</g>';
+    s+='<rect x="'+PX0+'" y="'+PY0+'" width="'+PW+'" height="'+PH+'" rx="10" fill="none" stroke="#d3dde6" stroke-width="1.2"/>';
+    s+='<text x="'+(PX0+PW/2)+'" y="298" text-anchor="middle" font-size="10" font-weight="600" fill="#37516a">How much it matters to them  \u2192</text>';
+    s+='<text transform="translate(15,'+(PY0+PH/2)+') rotate(-90)" text-anchor="middle" font-size="10" font-weight="600" fill="#37516a">How much it matters to you  \u2192</text>';
+    pts.forEach(function(p,idx){var x=X(p.th)+p.ox,y=Y(p.my)+p.oy,qq=quadOf(p),c=col[qq],dark=qq==='bl';
+      s+='<g filter="url(#qsh)"><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="8.5" fill="'+c+'" stroke="#fff" stroke-width="1.6"/></g>';
+      s+='<text x="'+x.toFixed(1)+'" y="'+(y+3.1).toFixed(1)+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="'+(dark?'#13283a':'#fff')+'">'+(idx+1)+'</text>';
+    });
+    s+='</svg>';
+    host.innerHTML=s;
+    var rd=document.getElementById('qRead');
+    if(rd){var t=bestTrade(pts);if(t){rd.innerHTML=t;rd.hidden=false;}else{rd.hidden=true;rd.innerHTML='';}}
+    var kk=document.getElementById('qKey');
+    if(kk)kk.innerHTML=pts.map(function(p,idx){var qq=quadOf(p),c=col[qq],dark=qq==='bl';return '<div class="it"><span class="b" style="background:'+c+';color:'+(dark?'#13283a':'#fff')+'">'+(idx+1)+'</span><span class="nm" title="'+e2(p.name)+'">'+e2(p.name)+'</span></div>'}).join('');
+  }
+  function makeIssue(d){
+    d=d||{};
+    var c=document.createElement("div");c.className="issue";
+    c.dataset.my=d.myPriority||3;c.dataset.their=d.theirPriority||3;c.dataset.trial=d.trial?"1":"0";
+    c.innerHTML=
+      '<div class="issue-head">'+
+        '<input class="iname" placeholder="Issue, e.g. data ownership &amp; export rights" value="'+esc(d.name)+'">'+
+        (d.ai?'<span class="tag ai">✦ AI</span>':'')+
+        '<button class="del" title="remove">✕</button>'+
+      '</div>'+
+      '<div class="prio">'+
+        '<div class="barblock">'+
+          '<div class="barrow"><span class="who">You</span>'+barRow("you")+'</div>'+
+          '<div class="barrow"><span class="who">Them</span>'+barRow("them")+'</div>'+
+        '</div>'+
+        '<div class="you-step">'+stepRow("You")+'</div>'+
+        '<div class="them-step">'+stepRow("Them")+'</div>'+
+      '</div>'+
+      '<div class="rowflags">'+
+        '<button class="trial'+(d.trial?" on":"")+'">⏱ '+(d.trial?"Offer as a trial period":"Could offer as a trial")+'</button>'+
+        '<button class="dtl-toggle">'+(hasDetail(d)?"details":"+ detail")+'</button>'+
+        '<span class="sigslot"></span>'+
+      '</div>'+
+      '<div class="detail'+(hasDetail(d)?" open":"")+'">'+
+        '<label class="mini f"><span>Your interest (the why behind your number)</span><input type="text" class="myInterest" value="'+esc(d.myInterest)+'"></label>'+
+        '<div class="grid2">'+
+          '<label class="mini f"><span>Your target</span><input type="text" class="myTarget" value="'+esc(d.myTarget)+'"></label>'+
+          '<label class="mini f"><span>Their likely interest</span><input type="text" class="theirInterest" value="'+esc(d.theirInterest)+'"></label>'+
+          '<label class="mini f"><span>Your walkaway</span><input type="text" class="myWalkaway" value="'+esc(d.myWalkaway)+'"></label>'+
+        '</div>'+
+      '</div>';
+    issuesEl.appendChild(c);
+
+    function paint(){var my=+c.dataset.my,th=+c.dataset.their;
+      $$(".barseg.you i",c).forEach(function(i){i.classList.toggle("on",+i.dataset.i<=my)});
+      $$(".barseg.them i",c).forEach(function(i){i.classList.toggle("on",+i.dataset.i<=th)});
+      $$(".you-step button",c).forEach(function(b){b.classList.toggle("on",+b.dataset.v===my)});
+      $$(".them-step button",c).forEach(function(b){b.classList.toggle("on",+b.dataset.v===th)});
+      sig();renderQuadrant();}
+    function sig(){var s=$(".sigslot",c),nm=$(".iname",c).value.trim(),df=(+c.dataset.my)-(+c.dataset.their);s.innerHTML="";
+      if(!nm)return;
+      if(df<=-2)s.innerHTML='<span class="sig amber">⟡ <span><b>Room to give.</b> Matters more to them. Cheap for you, valuable to them.</span></span>';
+      else if(df>=2)s.innerHTML='<span class="sig slate">⟡ <span><b>Hold firm.</b> Matters more to you, likely cheap for them to grant.</span></span>';}
+    $$(".you-step button",c).forEach(function(b){b.addEventListener("click",function(){c.dataset.my=b.dataset.v;paint()})});
+    $$(".them-step button",c).forEach(function(b){b.addEventListener("click",function(){c.dataset.their=b.dataset.v;paint()})});
+    $(".iname",c).addEventListener("input",function(){sig();renderQuadrant();});
+    $(".trial",c).addEventListener("click",function(){var on=c.dataset.trial==="1";c.dataset.trial=on?"0":"1";this.className="trial"+(on?"":" on");this.textContent="⏱ "+(on?"Could offer as a trial":"Offer as a trial period")});
+    $(".dtl-toggle",c).addEventListener("click",function(){var d=$(".detail",c);d.classList.toggle("open");this.textContent=d.classList.contains("open")?"hide detail":"+ detail"});
+    $(".del",c).addEventListener("click",function(){c.remove();renderQuadrant();});
+    paint();
+    return c;
+  }
+  function hasDetail(d){return !!(d.myInterest||d.theirInterest||d.myTarget||d.myWalkaway)}
+
+  makeIssue();
+  $("#addIssue").addEventListener("click",function(){makeIssue()});
+
+  $("#toMatrix").addEventListener("click",function(){go()});
+  function go(){$("#view-setup").classList.remove("show");$("#view-matrix").classList.add("show");$("#matrixTitle").textContent=$("#type").value;renderQuadrant();window.scrollTo({top:0,behavior:"smooth"})}
+
+  /* examples */
+  var EX={
+    edc:{ctx:{type:"EDC / eCOA platform contract",myRole:"Sponsor-side clinical data lead",otherParty:"EDC / eCOA vendor",description:"Selecting and contracting a platform for an upcoming multi-site global study.",batna:"a second platform already in evaluation",strength:4,other:"two other vendors still viable"},
+      anchor:{theirAnchor:"per-study list pricing with paid exit migration",curiosity:"walk me through how you scoped this quote",counter:"enterprise pricing with capped change orders and free exit",collab:"we want a long platform relationship, so let us design terms that work past this one study",power:"they imply standards support is a custom add-on",emotions:"me: steady; them: quarter-end pressure"},
+      issues:[
+        {name:"Data ownership & export rights",myInterest:"Keep full ownership and a clean exit",theirInterest:"Lock-in and recurring revenue",myTarget:"Full ownership, unrestricted export anytime",myWalkaway:"Any clause limiting our export",myPriority:5,theirPriority:3},
+        {name:"SDTM/CDISC-conformant exports",myInterest:"Submission-ready data without rework",theirInterest:"Extra configuration effort",myTarget:"Native CDISC export + define.xml support",myWalkaway:"No standards support",myPriority:5,theirPriority:3},
+        {name:"Validation & 21 CFR Part 11 / audit trail",myInterest:"Inspection-ready from day one",theirInterest:"Documentation overhead",myTarget:"Validation pack + audit-trail docs included",myWalkaway:"Compliance docs as paid add-on only",myPriority:5,theirPriority:2},
+        {name:"Timeline to first-patient-in",myInterest:"Cannot slip the study start",theirInterest:"Resourcing across clients",myTarget:"Build complete 4 weeks before first patient in",myWalkaway:"Go-live after first patient in",myPriority:4,theirPriority:4},
+        {name:"Mid-study change-order rate",myInterest:"Protocol amendments are inevitable",theirInterest:"Margin on change orders",myTarget:"Capped rate, fast turnaround",myWalkaway:"Open-ended change fees",myPriority:4,theirPriority:4,trial:true},
+        {name:"Support SLA & query turnaround",myInterest:"Site burden and cleaning speed",theirInterest:"Support staffing cost",myTarget:"Named contact, 1-business-day response",myWalkaway:"Best-effort support only",myPriority:4,theirPriority:3},
+        {name:"Per-study vs enterprise pricing",myInterest:"Predictable budget across the program",theirInterest:"Total contract value",myTarget:"Enterprise/volume pricing with a cap",myWalkaway:"Per-study list pricing only",myPriority:4,theirPriority:5},
+        {name:"Exit / data migration terms",myInterest:"No hostage data at contract end",theirInterest:"Lock-in through retention",myTarget:"Free, full-format export on exit",myWalkaway:"Paid or restricted exit migration",myPriority:5,theirPriority:2}
+      ]},
+    cro:{ctx:{type:"Sponsor ↔ CRO scope & data responsibilities",myRole:"Sponsor-side clinical data lead",otherParty:"CRO data management lead",description:"Aligning scope, data flow, and oversight for a multi-study program at CRO kickoff.",batna:"a second CRO already shortlisted",strength:4,other:"could run part of data management in-house"},
+      anchor:{theirAnchor:"their standard scope grid, SLAs, and change-order rates",curiosity:"walk me through where your standard scope can flex",counter:"start from our data flow and oversight needs, then map scope to them",collab:"we will run this together across studies, so let us build for the partnership, not just study one",power:"they frame oversight access as out of scope",emotions:"me: steady; them: protecting scope and margin"},
+      issues:[
+        {name:"Data transfer specs & frequency",myInterest:"Clean, standardized data on a predictable cadence",theirInterest:"A manageable transfer workload",myTarget:"Agreed specs, regular transfers, reconciliation owned",myWalkaway:"Ad hoc transfers, no spec",myPriority:5,theirPriority:3},
+        {name:"SDTM mapping & standards ownership",myInterest:"Consistent standards across the program",theirInterest:"Own the mapping as scoped, billable work",myTarget:"Shared standards we control, CRO executes",myWalkaway:"CRO sets standards unilaterally",myPriority:5,theirPriority:3},
+        {name:"Query management & turnaround",myInterest:"Fast, clean query resolution",theirInterest:"An SLA their staffing can hold",myTarget:"Defined SLA with a named lead",myWalkaway:"Best-effort only",myPriority:4,theirPriority:3},
+        {name:"Database lock timeline",myInterest:"A predictable, on-time lock",theirInterest:"Buffer against late or messy data",myTarget:"Firm lock date with a readiness checklist",myWalkaway:"Open-ended lock",myPriority:5,theirPriority:4},
+        {name:"System access & oversight",myInterest:"Real-time read access and audit visibility",theirInterest:"Limit access and oversight overhead",myTarget:"Standing read access and an oversight cadence",myWalkaway:"Reports only, no access",myPriority:4,theirPriority:2},
+        {name:"Change-order rate & scope process",myInterest:"Amendments handled fast at a capped rate",theirInterest:"Margin on out-of-scope work",myTarget:"Capped rate, fast turnaround, clear process",myWalkaway:"Open-ended change fees",myPriority:4,theirPriority:4,trial:true},
+        {name:"Risk-based monitoring scope",myInterest:"Right-sized review driven by data triggers",theirInterest:"A defined, billable monitoring scope",myTarget:"Trigger-based RBM with agreed thresholds",myWalkaway:"Fixed heavy monitoring billed in full",myPriority:3,theirPriority:4},
+        {name:"Data ownership & closeout return",myInterest:"Full ownership and a clean closeout handover",theirInterest:"Closeout effort and resourcing",myTarget:"Full ownership, complete handover package",myWalkaway:"Partial or delayed data return",myPriority:5,theirPriority:2}
+      ]},
+    ai:{ctx:{type:"Clinical data / AI tool procurement",myRole:"Sponsor-side clinical data / AI governance lead",otherParty:"AI tool vendor",description:"Procuring an AI tool for automated query generation and medical coding support, to run inside a validated clinical data workflow.",batna:"keep the current manual workflow, or a second AI vendor in evaluation",strength:4,other:"two vendors in evaluation; the manual process is a viable fallback"},
+      anchor:{theirAnchor:"standard SaaS terms, model trained on customer data, updates pushed automatically",curiosity:"walk me through how you validate the model and handle updates",counter:"validated and documented, no training on our data, updates under change control",collab:"we want to deploy this for real, so let us keep it inspection-ready while you still improve the product",power:"they call validation documentation proprietary and out of scope",emotions:"me: steady and governance-minded; them: protecting model IP and roadmap"},
+      issues:[
+        {name:"Model validation evidence & documentation",myInterest:"Inspection-ready proof the model works for our use",theirInterest:"Protect model IP, limit effort",myTarget:"Validation package: intended use, performance, test data",myWalkaway:"No validation documentation",myPriority:5,theirPriority:2},
+        {name:"Output explainability & audit trail",myInterest:"Defensible, traceable reasons for each AI output",theirInterest:"Keep the model a black box",myTarget:"Per-output rationale and a full audit trail",myWalkaway:"Unexplained outputs only",myPriority:5,theirPriority:2},
+        {name:"Data & model rights",myInterest:"Our data is never used to train shared models",theirInterest:"Use customer data to improve the model",myTarget:"No training on our data, our data stays ours",myWalkaway:"Our data trains their shared model",myPriority:5,theirPriority:4},
+        {name:"Change control for model updates",myInterest:"No silent updates that break a validated state",theirInterest:"Ship model updates freely",myTarget:"Notice and revalidation on changes, a predetermined change-control plan",myWalkaway:"Auto-updates with no notice",myPriority:5,theirPriority:3},
+        {name:"Accuracy threshold & performance SLA",myInterest:"Guaranteed accuracy with remedies",theirInterest:"Soft, best-effort performance",myTarget:"Agreed accuracy threshold, measured, with remedies",myWalkaway:"No performance commitment",myPriority:4,theirPriority:3,trial:true},
+        {name:"Configurable review of outputs",myInterest:"A human review step before anything is applied",theirInterest:"Push full automation as the selling point",myTarget:"A review step we can configure per workflow",myWalkaway:"Auto-apply with no review",myPriority:4,theirPriority:2},
+        {name:"Standards integration & export",myInterest:"Clean CDISC-aligned integration and export",theirInterest:"Integration effort across clients",myTarget:"Standards-aligned integration and export",myWalkaway:"Proprietary formats only",myPriority:4,theirPriority:4},
+        {name:"Pricing model & exit terms",myInterest:"Predictable pricing, clean exit with our data and audit trail",theirInterest:"Volume pricing and lock-in",myTarget:"Capped pricing, full export on exit",myWalkaway:"Per-record pricing, restricted exit",myPriority:4,theirPriority:5}
+      ]}
+  };
+  $$(".exbtn").forEach(function(b){b.addEventListener("click",function(){loadExample(EX[b.getAttribute("data-ex")])})});
+  function loadExample(e){
+    $("#type").value=e.ctx.type;$("#myRole").value=e.ctx.myRole;$("#otherParty").value=e.ctx.otherParty;$("#description").value=e.ctx.description;
+    $("#batna").value=e.ctx.batna;$("#otherOptions").value=e.ctx.other;
+    state.batnaStrength=e.ctx.strength;$$("#batnaSeg button").forEach(function(x,i){x.className=(i<e.ctx.strength)?"on":""});
+    $("#theirAnchor").value=e.anchor.theirAnchor;$("#curiosity").value=e.anchor.curiosity;$("#counterAnchor").value=e.anchor.counter;
+    $("#collaboratorSignal").value=e.anchor.collab;$("#powerMove").value=e.anchor.power;$("#emotions").value=e.anchor.emotions;
+    issuesEl.innerHTML="";e.issues.forEach(function(i){makeIssue(i)});
+    go();
+  }
+
+  function readIssues(){return $$(".issue").map(function(c){return{
+    name:$(".iname",c).value.trim(),myInterest:val(c,".myInterest"),myTarget:val(c,".myTarget"),myWalkaway:val(c,".myWalkaway"),
+    theirInterest:val(c,".theirInterest"),myPriority:+c.dataset.my,theirPriority:+c.dataset.their,trial:c.dataset.trial==="1"};
+  }).filter(function(i){return i.name})}
+  function val(c,s){var el=$(s,c);return el?el.value.trim():""}
+  function ctx(){return{type:$("#type").value,myRole:$("#myRole").value.trim(),otherParty:$("#otherParty").value.trim(),description:$("#description").value.trim(),
+    batna:$("#batna").value.trim(),batnaStrength:state.batnaStrength,otherOptions:$("#otherOptions").value.trim(),
+    theirAnchor:$("#theirAnchor").value.trim(),curiosity:$("#curiosity").value.trim(),counterAnchor:$("#counterAnchor").value.trim(),
+    collaboratorSignal:$("#collaboratorSignal").value.trim(),powerMove:$("#powerMove").value.trim(),emotions:$("#emotions").value.trim()}}
+
+  /* suggest */
+  $("#suggest").addEventListener("click",function(){
+    if(!state.apiKey){flash("Open 'Connect AI' to use AI suggestions, or add issues by hand. Guided mode needs no key.");return;}
+    var c=ctx(),btn=this;btn.disabled=true;btn.textContent="…thinking";
+    callClaude("You help ONE party prepare for a win/win clinical-research negotiation, grounded in Getting to YES (interests over positions). List the negotiable issues for the situation. For each, a one-line counterparty INTEREST and 1-5 estimates of how much it matters to the user (myPriority) and them (theirPriority). Do NOT invent specific figures. Return ONLY JSON: {\"issues\":[{\"name\":\"\",\"myPriority\":3,\"theirPriority\":3,\"theirInterest\":\"\"}]}. 5 to 8 issues.",
+      "Type: "+c.type+"\nMy role: "+c.myRole+"\nOther party: "+c.otherParty+"\nSituation: "+c.description,1400)
+    .then(function(o){(o.issues||[]).forEach(function(i){makeIssue({name:i.name,myPriority:clamp(i.myPriority),theirPriority:clamp(i.theirPriority),theirInterest:i.theirInterest,ai:true})})})
+    .catch(function(){flash("Could not read that back. Try again or add issues by hand.")})
+    .then(function(){btn.disabled=false;btn.textContent="✦ Suggest issues with AI"});
+  });
+  function clamp(n){n=+n||3;return Math.max(1,Math.min(5,n))}
+
+  /* analyze */
+  $("#analyze").addEventListener("click",function(){
+    var iss=readIssues();if(iss.length<2){flash("Add at least two named issues first.");return;}
+    $("#err").innerHTML="";var c=ctx();
+    if(state.apiKey)aiAnalyze(c,iss);else guided(c,iss);
+  });
+
+  function panel(t,k,h){return '<div class="panel'+(k?" "+k:"")+'"><h4>'+t+'</h4>'+h+'</div>'}
+  function render(h){$("#results").innerHTML=h;window.scrollTo({top:$("#results").offsetTop-24,behavior:"smooth"})}
+
+  function guided(c,iss){
+    var o=[];
+    var fh=c.batnaStrength<=2
+      ?'<p style="color:var(--rose)"><b>Your alternative looks thin ('+c.batnaStrength+'/5).</b> Strengthen it before you push hard, or aggressive asks will not hold. Do your homework first.</p>'
+      :'<p>Alternative strength '+c.batnaStrength+'/5. '+(c.batna?'If this stalls you walk to: '+esc(c.batna)+'. ':'')+'That footing lets you stay patient and say no without panic.</p>';
+    if(c.otherOptions)fh+='<p style="margin-top:6px">Other options in play: '+esc(c.otherOptions)+'. Keep them visible so scarcity never sets your terms.</p>';
+    o.push(panel("◆ Your footing","",fh));
+
+    var tr=iss.filter(function(i){return Math.abs(i.myPriority-i.theirPriority)>=2}),th="";
+    if(tr.length)tr.forEach(function(i){var g=i.myPriority<i.theirPriority;th+='<div class="trade"><b>'+esc(i.name)+'</b>: '+(g?'matters more to them, so a concession is cheap for you and valuable to them.':'matters more to you, reasonable to hold and likely easy for them to grant.')+(i.trial?' <span class="ptag">trial first</span>':'')+'</div>'});
+    else th='<p>No clear trades from the scores yet. Exchange information early to find where priorities differ. That gap is where the deal is built. <span class="ptag">Getting to YES</span></p>';
+    o.push(panel("🤝 Trade map","",th));
+
+    var ih="";iss.forEach(function(i){ih+='<div style="margin-bottom:8px"><b>'+esc(i.name)+'</b>'+
+      (i.myInterest?'<div style="font-size:12.5px">You: '+esc(i.myInterest)+'</div>':'')+
+      (i.theirInterest?'<div style="font-size:12.5px;color:#6c7d8d">Them: '+esc(i.theirInterest)+'</div>':'<div style="font-size:12.5px;color:var(--rose)">Their interest is blank. Ask before you trade.</div>')+'</div>'});
+    o.push(panel("◎ Interests behind the positions","",ih));
+
+    var ah='<p><b>Take a beat.</b> '+(c.theirAnchor?'They likely open near: '+esc(c.theirAnchor)+'. ':'')+'Before countering, ask '+(c.curiosity?'"'+esc(c.curiosity)+'"':'a genuine question about how they got there')+'. Do not rush to validate their first offer. <span class="ptag">Workshop</span></p>'+
+      '<p style="margin-top:6px"><b>Then counter-anchor.</b> '+(c.counterAnchor?'Open with: '+esc(c.counterAnchor)+'.':'Set an ambitious, defensible counter so focus shifts off their number.')+'</p>';
+    o.push(panel("⚓ Handle the anchor","",ah));
+
+    var sh=c.powerMove
+      ?'<p>You expect: '+esc(c.powerMove)+'</p><p style="margin-top:6px"><b>Turn it, do not absorb it.</b> Name it, correct the framing, or redirect to the issue. If it pokes a gap, acknowledge briefly and move to the adjacent strength.</p>'
+      :'<p>No power move named. Two defaults: if rushed, say you want to give it the consideration it deserves and propose a time. If your credibility is questioned, name one concrete proof point and steer back to terms.</p>';
+    o.push(panel("◐ Shadow check","shadow",sh));
+
+    var tp=[];tp.push(c.collaboratorSignal?esc(c.collaboratorSignal):"I want something that works for both of us, so let me lay out what I am optimizing for and hear yours.");
+    var top=iss.slice().sort(function(a,b){return b.myPriority-a.myPriority})[0];
+    if(top&&top.myInterest)tp.push("On "+esc(top.name)+", the real driver for me is "+esc(top.myInterest)+", so let us solve for that, not just the number.");
+    tp.push("Can we anchor this to a fair standard we can both point to, rather than my figure against yours? <span class=\"ptag\">objective criteria</span>");
+    tp.push("That is below what this supports, so I cannot take it as it stands. I say that with respect, and I want to keep working toward a fit.");
+    var trial=iss.filter(function(i){return i.trial})[0];if(trial)tp.push("On "+esc(trial.name)+", could we run a defined trial and adopt it if it holds? That lowers risk for both of us.");
+    o.push(panel("✦ Honest framing you can use","",'<ul class="clean">'+tp.map(function(t){return "<li>"+t+"</li>"}).join("")+'</ul>'));
+
+    if(state.fairness){
+      var high=iss.filter(function(i){return i.myPriority>=4}).length,lowThem=iss.filter(function(i){return i.theirPriority<=2}).length,fl="";
+      if(high>=iss.length-1&&iss.length>=3)fl='<p>Nearly every issue is high priority for you. If everything is a must-win, the other side has nowhere to land. Pick the two that truly matter and give real ground elsewhere.</p>';
+      if(lowThem>=Math.ceil(iss.length/2))fl+='<p style="margin-top:6px">You rated most issues low priority for them. Pressure-test that by asking, rather than assuming they will not mind.</p>';
+      if(!fl)fl='<p>No obvious one-sidedness in your scores. Keep checking that the other side can see a real win, not just an absence of loss.</p>';
+      o.push(panel("⚑ Fairness flags","amber",fl));
+    }
+    o.push('<div class="confbar">◷ Guided mode, fully rule-based and inspectable. Connect AI for a deeper read.</div>');
+    o.push('<div><button class="copybtn" id="copyBrief">⧉ Copy prep brief</button></div>');
+    render(o.join(""));wireCopy(c,iss);
+  }
+
+  function aiAnalyze(c,iss){
+    $("#results").innerHTML='<div class="confbar">◷ Reading the matrix with AI…</div>';
+    var sys="You are a principled negotiation assistant for one party in the clinical-research world, applying three sources strictly:\n"+
+      "GETTING TO YES: separate people from problem; interests not positions; options for mutual gain; objective criteria; weigh BATNA.\n"+
+      "SHADOW NEGOTIATION (Kolb & Williams): help the user make process and appreciative moves and turn power moves used against them (name, correct, redirect, light humor) rather than absorb them; warn against under-claiming.\n"+
+      "WORKSHOP: open as a collaborator; handle the anchor by taking a beat and asking a curious question before countering, then counter-anchor; never rush to validate their first offer; use a trial period for untested terms; say no to a lowball clearly and kindly, ready to walk without burning the bridge.\n"+
+      "Hard rules: no deceptive tactics; weigh the counterparty's legitimate interests; flag one-sided positions; mark assumptions and confidence; do not fabricate specific market figures, reason structurally with caveats.\n"+
+      (state.fairness?"Fairness lens ON.\n":"Fairness lens OFF, still no deception.\n")+
+      'Return ONLY JSON: {"openingMove":"","anchorPlan":{"defuse":"","counter":""},"interests":[{"issue":"","realInterest":"","reframe":""}],"zopa":"","trades":[{"give":"","get":"","why":"","trial":false}],"shadow":{"read":"","turns":["",""]},"talkingPoints":[""],"fairnessFlags":[{"issue":"","concern":"","suggestion":""}],"assumptions":[""],"confidence":"low|medium|high"}. Caps: interests 3, trades 4, turns 3, talkingPoints 5, fairnessFlags 3.';
+    var user="Context: "+c.type+". My role: "+c.myRole+". Other party: "+c.otherParty+". "+c.description+"\nBATNA: "+(c.batna||"none")+" (strength "+c.batnaStrength+"/5). Other options: "+(c.otherOptions||"none")+".\nTheir likely first offer: "+(c.theirAnchor||"unknown")+". My counter-anchor: "+(c.counterAnchor||"none")+".\nPower move expected + my turn: "+(c.powerMove||"none")+". Emotions: "+(c.emotions||"n/a")+".\n\nMatrix:\n"+JSON.stringify(iss,null,2);
+    callClaude(sys,user,2600).then(function(a){
+      var o=[];o.push('<div class="confbar">◐ Estimates and prompts for your judgment, not instructions. Confidence: <b style="color:#37516a;text-transform:capitalize">'+(a.confidence||"unstated")+'</b>.</div>');
+      if(a.openingMove)o.push(panel("🤝 Open as a collaborator","",'<p>'+esc(a.openingMove)+'</p>'));
+      if(a.anchorPlan&&(a.anchorPlan.defuse||a.anchorPlan.counter))o.push(panel("⚓ Handle the anchor","",(a.anchorPlan.defuse?'<p><b>Take a beat:</b> '+esc(a.anchorPlan.defuse)+'</p>':'')+(a.anchorPlan.counter?'<p style="margin-top:6px"><b>Counter-anchor:</b> '+esc(a.anchorPlan.counter)+'</p>':'')));
+      if(a.interests&&a.interests.length)o.push(panel("◎ Interests behind positions","",a.interests.map(function(it){return '<div style="margin-bottom:8px"><b>'+esc(it.issue)+'</b><div style="font-size:12.5px">Real interest: '+esc(it.realInterest)+'</div>'+(it.reframe?'<div style="font-size:12.5px;color:#9a6b12">Reframe: '+esc(it.reframe)+'</div>':'')+'</div>'}).join("")));
+      if(a.zopa)o.push(panel("⚖ Where a deal can live","",'<p>'+esc(a.zopa)+'</p>'));
+      if(a.trades&&a.trades.length)o.push(panel("🤝 Trades that help both sides","",a.trades.map(function(t){return '<div class="trade"><b>Give</b> '+esc(t.give)+' · <b>get</b> '+esc(t.get)+(t.trial?' <span class="ptag">trial first</span>':'')+'<div style="font-size:12.5px;color:#6c7d8d;margin-top:3px">'+esc(t.why)+'</div></div>'}).join("")));
+      if(a.shadow&&(a.shadow.read||(a.shadow.turns&&a.shadow.turns.length)))o.push(panel("◐ Shadow negotiation","shadow",(a.shadow.read?'<p>'+esc(a.shadow.read)+'</p>':'')+(a.shadow.turns&&a.shadow.turns.length?'<p class="sub" style="margin:9px 0 5px">Turns you can use</p><ul class="clean">'+a.shadow.turns.map(function(t){return '<li>'+esc(t)+'</li>'}).join("")+'</ul>':'')));
+      if(a.talkingPoints&&a.talkingPoints.length)o.push(panel("✦ Honest framing you can use","",'<ul class="clean">'+a.talkingPoints.map(function(p){return '<li>'+esc(p)+'</li>'}).join("")+'</ul>'));
+      if(a.fairnessFlags&&a.fairnessFlags.length)o.push(panel("⚑ Fairness flags","amber",a.fairnessFlags.map(function(f){return '<div style="margin-bottom:7px"><b>'+esc(f.issue)+'</b><div style="font-size:13px">'+esc(f.concern)+'</div>'+(f.suggestion?'<div style="font-size:13px;color:#9a6b12">Try instead: '+esc(f.suggestion)+'</div>':'')+'</div>'}).join("")));
+      if(a.assumptions&&a.assumptions.length)o.push('<div class="panel"><div class="sub" style="margin-bottom:7px">What the assistant assumed</div>'+a.assumptions.map(function(x){return '<div style="font-size:12px;color:#6c7d8d">· '+esc(x)+'</div>'}).join("")+'</div>');
+      render(o.join(""));
+    }).catch(function(){flash("AI mode could not reach the model from here. Showing guided mode, which needs no key.");guided(c,iss)});
+  }
+
+  function wireCopy(c,iss){var btn=$("#copyBrief");if(!btn)return;btn.addEventListener("click",function(){
+    var L=[];L.push("NEGOTIATION PREP BRIEF: "+c.type);if(c.myRole||c.otherParty)L.push(c.myRole+" vs "+c.otherParty);L.push("");
+    L.push("FOOTING");L.push("Best alternative: "+(c.batna||"-")+" (strength "+c.batnaStrength+"/5)");if(c.otherOptions)L.push("Other options: "+c.otherOptions);L.push("");
+    L.push("ISSUES (you / them)");iss.forEach(function(i){L.push("- "+i.name+" ["+i.myPriority+"/"+i.theirPriority+"]"+(i.trial?" (trial)":"")+(i.myInterest?", my interest: "+i.myInterest:""))});L.push("");
+    L.push("ANCHOR");L.push("Their likely open: "+(c.theirAnchor||"-"));L.push("My beat question: "+(c.curiosity||"ask how they got there"));L.push("My counter-anchor: "+(c.counterAnchor||"-"));L.push("");
+    L.push("SHADOW");L.push("Power move + my turn: "+(c.powerMove||"-"));
+    var t=document.createElement("textarea");t.value=L.join("\n");document.body.appendChild(t);t.select();try{document.execCommand("copy");btn.textContent="⧉ Copied";setTimeout(function(){btn.textContent="⧉ Copy prep brief"},1500)}catch(e){}document.body.removeChild(t);
+  })}
+
+  function flash(m){var e=$("#err");e.innerHTML='<div class="err">'+m+'</div>';setTimeout(function(){e.innerHTML=""},5000)}
+
+  function callClaude(system,user,maxTokens){
+    return fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":state.apiKey,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},
+      body:JSON.stringify({model:"claude-sonnet-4-6",max_tokens:maxTokens||1500,system:system,messages:[{role:"user",content:user}]})})
+      .then(function(r){return r.text().then(function(raw){
+        if(!r.ok)throw new Error("API error "+r.status);
+        var d;try{d=JSON.parse(raw)}catch(e){throw new Error("non-JSON response (the call was likely blocked or proxied to an HTML page)")}
+        var text=(d.content||[]).filter(function(b){return b.type==="text"}).map(function(b){return b.text}).join("\n");
+        return JSON.parse(text.replace(/```json/g,"").replace(/```/g,"").trim());
+      })});
+  }
+})();
+</script>
+</body>
+</html>
