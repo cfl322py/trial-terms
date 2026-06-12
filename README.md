@@ -2,7 +2,7 @@
 
 Negotiation prep for clinical data and R&D deals. A free, browser-based tool that helps you get ready for vendor, CRO, data, and offer conversations. It runs entirely in your browser, and nothing you type leaves the page.
 
-**Live demo:** add your GitHub Pages URL here after you deploy, for example `https://cfl322py.github.io/trial-terms/`
+**Live demo:** [https://cfl322py.github.io/trial-terms]
 
 ## What it does
 
@@ -17,7 +17,7 @@ You name what you are negotiating, list the issues, and score how much each one 
 
 - **Getting to YES** (Fisher and Ury): interests over positions, options for mutual gain, objective criteria, and your best alternative.
 - **The Shadow Negotiation** (Kolb and Williams): the parallel contest over positioning, and how to answer power moves rather than absorb them.
-- **A negotiation workshop at the Harvard Ed Portal**: negotiate from choice, handle the anchor, take your time, say no kindly.
+- **A negotiation workshop at Harvard Ed Portal**: negotiate from choice, defuse the anchor, take your time, say no kindly.
 
 ## Responsible AI
 
