@@ -91,18 +91,20 @@
   .tag{font-size:10.5px;font-weight:700;border-radius:999px;padding:3px 8px;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
   .tag.ai{background:var(--violet-bg);color:var(--violet)}
   .del{border:0;background:none;color:#cfcabb;font-size:17px;line-height:1;padding:0 2px}.del:hover{color:var(--rose)}
-  .prio{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;margin-top:10px}
-  .barblock{flex:1;min-width:170px}
-  .barrow{display:flex;align-items:center;gap:8px;margin-bottom:5px}
-  .barrow .who{width:36px;font-size:11px;font-weight:600;color:var(--muted)}
-  .barseg{display:flex;gap:4px;flex:1}
-  .barseg i{height:7px;flex:1;border-radius:3px;background:#e4dfd3}
-  .barseg.you i.on{background:var(--ink)}
-  .barseg.them i.on{background:var(--gold)}
-  .step-mini{display:flex;align-items:center;gap:4px}
-  .step-mini .who{font-size:10.5px;color:#9a9ba1;width:30px}
-  .step-mini button{width:19px;height:19px;border-radius:5px;border:0;font-size:10.5px;font-weight:600;background:#eee9dd;color:#7c7d82}
-  .step-mini button.on{background:var(--ink);color:#fff}
+  .prio{display:flex;flex-direction:column;gap:7px;margin-top:11px}
+  .step-mini{display:flex;align-items:center;gap:6px}
+  .step-mini .who{font-size:11.5px;font-weight:600;color:var(--muted);width:42px;flex:none}
+  .step-mini button{flex:1;height:23px;border-radius:6px;border:0;font-size:11px;font-weight:600;background:#e9eef3;color:#8a98a8;cursor:pointer;transition:background-color .12s,color .12s}
+  .step-mini button:hover{background:#d9e2ea}
+  .you-step .step-mini button.on{background:var(--navy);color:#fff}
+  .them-step .step-mini button.on{background:var(--teal);color:#fff}
+  .headline{background:linear-gradient(135deg,var(--navy),var(--navy3));color:#fff;border-radius:12px;padding:13px 16px;font-size:14px;line-height:1.5;margin-bottom:2px}
+  .headline b{color:#fff;font-weight:700}
+  .ctx-toggle{appearance:none;background:none;border:1px solid var(--line-2);border-radius:9px;padding:9px 13px;font-size:13px;font-weight:600;color:var(--text);cursor:pointer;margin-top:2px;display:inline-flex;gap:7px;align-items:center;transition:border-color .14s,color .14s}
+  .ctx-toggle:hover{border-color:var(--teal);color:var(--navy)}
+  .ctx-body{display:none;margin-top:14px}
+  .ctx-body.open{display:block}
+  .review-cue{font-size:12.5px;color:var(--text);background:var(--teal-soft);border:1px solid #bfe6ec;border-left:3px solid var(--teal);border-radius:9px;padding:9px 12px;margin:16px 0 10px;line-height:1.5}
   .rowflags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
   .trial{border:0;border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:600;background:#eee9dd;color:#6c7d8d;display:inline-flex;align-items:center;gap:5px}
   .trial.on{background:var(--ink);color:#fff}
@@ -271,7 +273,7 @@
 
       <p class="eyebrow" style="margin-top:8px">Or start from scratch · step 1, your footing</p>
       <h3 class="sec">Set the table</h3>
-      <p class="lede">The first rule across every framework here: negotiate from choice, not fear. Name what you walk to if this falls through.</p>
+      <p class="lede">Pick what you are negotiating, then build. Add your side and footing if you want them, or go straight to the matrix.</p>
 
       <label class="f"><span>What are you negotiating?</span>
         <select id="type">
@@ -286,20 +288,22 @@
           <option>Other</option>
         </select>
       </label>
-      <div class="grid2">
-        <label class="f"><span>Your side (optional)</span><input type="text" id="myRole" placeholder="e.g. sponsor-side clinical data lead"></label>
-        <label class="f"><span>Their side (optional)</span><input type="text" id="otherParty" placeholder="e.g. EDC vendor"></label>
-      </div>
-      <label class="f"><span>Situation in a sentence or two (optional)</span><textarea id="description" rows="2" placeholder="What's the deal, and what matters to you going in?"></textarea></label>
-
-      <div class="footing">
-        <div class="lbl">◆ Your footing</div>
-        <label class="f"><span>Your best alternative, the move you make if this deal dies</span><input type="text" id="batna" placeholder="e.g. shortlist a second vendor already in evaluation"></label>
-        <div style="margin-bottom:11px">
-          <span style="display:block;font-size:13px;color:#bcc4d6;margin-bottom:6px">How strong is that alternative?</span>
-          <div class="seg" id="batnaSeg"></div>
+      <button class="ctx-toggle" id="ctxToggle" type="button">＋ Add your side and footing (optional)</button>
+      <div class="ctx-body" id="ctxBody">
+        <div class="grid2">
+          <label class="f"><span>Your side (optional)</span><input type="text" id="myRole" placeholder="e.g. sponsor-side clinical data lead"></label>
+          <label class="f"><span>Their side (optional)</span><input type="text" id="otherParty" placeholder="e.g. EDC vendor"></label>
         </div>
-        <label class="f" style="margin-bottom:0"><span>Other vendors, candidates, or options in play (drops the scarcity mindset)</span><input type="text" id="otherOptions" placeholder="e.g. two other platforms still viable"></label>
+        <label class="f"><span>Situation in a sentence or two (optional)</span><textarea id="description" rows="2" placeholder="What's the deal, and what matters to you going in?"></textarea></label>
+        <div class="footing">
+          <div class="lbl">◆ Your footing</div>
+          <label class="f"><span>Your best alternative, the move you make if this deal dies</span><input type="text" id="batna" placeholder="e.g. shortlist a second vendor already in evaluation"></label>
+          <div style="margin-bottom:11px">
+            <span style="display:block;font-size:13px;color:#bcc4d6;margin-bottom:6px">How strong is that alternative?</span>
+            <div class="seg" id="batnaSeg"></div>
+          </div>
+          <label class="f" style="margin-bottom:0"><span>Other vendors, candidates, or options in play (drops the scarcity mindset)</span><input type="text" id="otherOptions" placeholder="e.g. two other platforms still viable"></label>
+        </div>
       </div>
 
       <button class="cta dark" id="toMatrix" style="margin-top:18px">Build the matrix →</button>
@@ -344,6 +348,7 @@
         </div>
         <div id="qKey" class="qkey"></div>
       </div>
+      <p class="review-cue" id="reviewCue" style="display:none">Starting points, not facts. The scores, especially how much each issue matters to the other side, are estimates. Review each one and confirm the other side by asking, not assuming.</p>
       <div id="issues"></div>
       <button class="addbtn" id="addIssue">＋ Add an issue</button>
 
@@ -363,7 +368,7 @@
 
       <div class="analyze-bar">
         <button class="cta" id="analyze">⚖ Read the matrix</button>
-        <span id="needmore" style="font-size:13px;color:var(--muted)">Add at least two named issues first.</span>
+        <span id="needmore" style="font-size:13px;color:var(--muted);display:none">Add at least two named issues first.</span>
         <button class="linklike" id="aiLink" style="margin-left:auto">Connect AI (optional)</button>
       </div>
 
@@ -536,6 +541,8 @@
     var pts=[];
     $$('.issue',issuesEl).forEach(function(c){var nm=($('.iname',c).value||'').trim(); if(nm)pts.push({my:+c.dataset.my,th:+c.dataset.their,name:nm});});
     var cnt=document.getElementById('qCount'); if(cnt)cnt.textContent=pts.length?(pts.length+' issue'+(pts.length>1?'s':'')+' plotted'):'';
+    var nmh=document.getElementById('needmore'); if(nmh)nmh.style.display=pts.length<2?'':'none';
+    var rc=document.getElementById('reviewCue'); if(rc)rc.style.display=pts.length?'':'none';
     var PX0=46,PX1=344,PY0=18,PY1=270,PW=PX1-PX0,PH=PY1-PY0,xm=PX0+PW/2,ym=PY0+PH/2;
     var col={tl:'#0e3551',tr:'#ff7b00',bl:'#94a3b1',br:'#178048'};
     function X(t){return PX0+((t-1)/4)*PW} function Y(m){return PY1-((m-1)/4)*PH}
@@ -560,6 +567,7 @@
     s+='<rect x="'+PX0+'" y="'+PY0+'" width="'+PW+'" height="'+PH+'" rx="10" fill="none" stroke="#d3dde6" stroke-width="1.2"/>';
     s+='<text x="'+(PX0+PW/2)+'" y="298" text-anchor="middle" font-size="10" font-weight="600" fill="#37516a">How much it matters to them  \u2192</text>';
     s+='<text transform="translate(15,'+(PY0+PH/2)+') rotate(-90)" text-anchor="middle" font-size="10" font-weight="600" fill="#37516a">How much it matters to you  \u2192</text>';
+    if(!pts.length){s+='<text x="'+(PX0+PW/2)+'" y="'+(PY0+PH/2)+'" text-anchor="middle" font-size="11" fill="#6c7d8d">Add issues below and they will plot here.</text>';}
     pts.forEach(function(p,idx){var x=X(p.th)+p.ox,y=Y(p.my)+p.oy,qq=quadOf(p),c=col[qq],dark=qq==='bl';
       s+='<g filter="url(#qsh)"><circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="8.5" fill="'+c+'" stroke="#fff" stroke-width="1.6"/></g>';
       s+='<text x="'+x.toFixed(1)+'" y="'+(y+3.1).toFixed(1)+'" text-anchor="middle" font-size="9.5" font-weight="700" fill="'+(dark?'#13283a':'#fff')+'">'+(idx+1)+'</text>';
@@ -582,10 +590,6 @@
         '<button class="del" title="remove">✕</button>'+
       '</div>'+
       '<div class="prio">'+
-        '<div class="barblock">'+
-          '<div class="barrow"><span class="who">You</span>'+barRow("you")+'</div>'+
-          '<div class="barrow"><span class="who">Them</span>'+barRow("them")+'</div>'+
-        '</div>'+
         '<div class="you-step">'+stepRow("You")+'</div>'+
         '<div class="them-step">'+stepRow("Them")+'</div>'+
       '</div>'+
@@ -605,10 +609,8 @@
     issuesEl.appendChild(c);
 
     function paint(){var my=+c.dataset.my,th=+c.dataset.their;
-      $$(".barseg.you i",c).forEach(function(i){i.classList.toggle("on",+i.dataset.i<=my)});
-      $$(".barseg.them i",c).forEach(function(i){i.classList.toggle("on",+i.dataset.i<=th)});
-      $$(".you-step button",c).forEach(function(b){b.classList.toggle("on",+b.dataset.v===my)});
-      $$(".them-step button",c).forEach(function(b){b.classList.toggle("on",+b.dataset.v===th)});
+      $$(".you-step button",c).forEach(function(b){b.classList.toggle("on",+b.dataset.v<=my)});
+      $$(".them-step button",c).forEach(function(b){b.classList.toggle("on",+b.dataset.v<=th)});
       sig();renderQuadrant();}
     function sig(){var s=$(".sigslot",c),nm=$(".iname",c).value.trim(),df=(+c.dataset.my)-(+c.dataset.their);s.innerHTML="";
       if(!nm)return;
@@ -628,8 +630,82 @@
   makeIssue();
   $("#addIssue").addEventListener("click",function(){makeIssue()});
 
+  var STARTERS={
+   "EDC / eCOA platform contract":[
+     ["Data ownership & export rights",5,3,"Lock-in and recurring revenue"],
+     ["CDISC-conformant exports",5,2,"Extra configuration effort"],
+     ["Validation & 21 CFR Part 11 docs",5,2,"Documentation overhead"],
+     ["Timeline to first-patient-in",4,4,"Resourcing across clients"],
+     ["Pricing model, enterprise vs per-study",4,5,"Total contract value"],
+     ["Exit and data migration",4,2,"Lock-in through retention"]],
+   "Sponsor \u2194 CRO scope & data responsibilities":[
+     ["Data transfer specs & frequency",5,3,"A manageable transfer workload"],
+     ["SDTM mapping & standards ownership",5,3,"Billable scoped work"],
+     ["Database lock timeline",5,4,"Buffer against messy data"],
+     ["System access & oversight",4,2,"Limit oversight overhead"],
+     ["Change-order rate & process",4,4,"Margin on out-of-scope work"],
+     ["Data ownership & closeout return",5,2,"Closeout effort"]],
+   "Clinical data / AI tool procurement":[
+     ["Model validation evidence",5,2,"Protect model IP"],
+     ["Output explainability & audit trail",5,2,"Keep the model a black box"],
+     ["Data & model rights",5,4,"Use customer data to improve the model"],
+     ["Change control for model updates",5,3,"Ship updates freely"],
+     ["Accuracy threshold & SLA",4,3,"Soft, best-effort performance"],
+     ["Pricing & exit terms",4,5,"Volume pricing and lock-in"]],
+   "Data transfer / data-sharing agreement":[
+     ["Data ownership",5,3,"Reuse and secondary value"],
+     ["Permitted use & scope",5,3,"Broad use rights"],
+     ["Format & standards (CDISC)",4,2,"Conversion effort"],
+     ["Security & de-identification",5,3,"Operational burden"],
+     ["Retention & deletion",4,3,"Keep the data longer"],
+     ["Liability & breach terms",3,4,"Limit their exposure"]],
+   "Decentralized trial / wearable data vendor SLA":[
+     ["Data ownership & access",5,3,"Lock-in"],
+     ["Device data quality & completeness",5,3,"Hard to guarantee in the field"],
+     ["Uptime & availability SLA",4,3,"Staffing cost"],
+     ["Data latency & transfer cadence",4,3,"Pipeline effort"],
+     ["Validation & audit trail",5,2,"Documentation overhead"],
+     ["Pricing & exit",4,5,"Recurring revenue"]],
+   "Internal data standards / governance alignment":[
+     ["Standard of record (CDISC)",5,3,"Disruption to current ways of working"],
+     ["Ownership & decision rights",5,3,"Keep local control"],
+     ["Change-control process",4,3,"Process overhead"],
+     ["Adoption timeline",4,4,"Competing priorities"],
+     ["Exceptions process",3,4,"Flexibility to deviate"],
+     ["Training & rollout",3,3,"Time away from delivery"]],
+   "Consulting scope & rate (clinical data)":[
+     ["Scope & deliverables",5,4,"Expand scope without expanding the fee"],
+     ["Rate & payment terms",5,5,"Lower rate, slower pay"],
+     ["Timeline & availability",4,4,"Faster delivery"],
+     ["IP & work ownership",4,3,"Reuse your work"],
+     ["Revisions & change requests",4,3,"Open-ended revisions"],
+     ["Confidentiality",3,3,"Standard terms"]],
+   "Job offer / compensation (clinical data leadership)":[
+     ["Base salary",5,4,"Manage the salary band"],
+     ["Title & level",4,3,"Internal leveling limits"],
+     ["Scope & team",4,3,"Org constraints"],
+     ["Bonus or equity",4,4,"Cost control"],
+     ["Start date",3,3,"Onboarding timing"],
+     ["Remote or flexibility",4,2,"Policy norms"]],
+   "Other":[
+     ["Price or rate",5,5,"Their margin"],
+     ["Scope",5,4,"Scope creep"],
+     ["Timeline",4,4,"Their capacity"],
+     ["Quality or standards",4,3,"Their effort"],
+     ["Risk & liability",3,4,"Limit their exposure"],
+     ["Exit terms",4,2,"Lock-in"]]
+  };
+  STARTERS["__default"]=STARTERS["Other"];
+  function seedIfEmpty(){
+    var named=$$(".issue",issuesEl).some(function(c){return ($(".iname",c).value||"").trim();});
+    if(named)return;
+    var list=STARTERS[$("#type").value]||STARTERS["__default"];
+    issuesEl.innerHTML="";
+    list.forEach(function(x){makeIssue({name:x[0],myPriority:x[1],theirPriority:x[2]});});
+  }
+  $("#ctxToggle").addEventListener("click",function(){var b=$("#ctxBody");var open=b.classList.toggle("open");this.textContent=open?"Hide your side and footing":"＋ Add your side and footing (optional)";});
   $("#toMatrix").addEventListener("click",function(){go()});
-  function go(){$("#view-setup").classList.remove("show");$("#view-matrix").classList.add("show");$("#matrixTitle").textContent=$("#type").value;renderQuadrant();window.scrollTo({top:0,behavior:"smooth"})}
+  function go(){seedIfEmpty();$("#view-setup").classList.remove("show");$("#view-matrix").classList.add("show");$("#matrixTitle").textContent=$("#type").value;renderQuadrant();window.scrollTo({top:0,behavior:"smooth"})}
 
   /* examples */
   var EX={
@@ -672,6 +748,7 @@
   };
   $$(".exbtn").forEach(function(b){b.addEventListener("click",function(){loadExample(EX[b.getAttribute("data-ex")])})});
   function loadExample(e){
+    (function(){var cb=document.getElementById("ctxBody");if(cb){cb.classList.add("open");var ct=document.getElementById("ctxToggle");if(ct)ct.textContent="Hide your side and footing";}})();
     $("#type").value=e.ctx.type;$("#myRole").value=e.ctx.myRole;$("#otherParty").value=e.ctx.otherParty;$("#description").value=e.ctx.description;
     $("#batna").value=e.ctx.batna;$("#otherOptions").value=e.ctx.other;
     state.batnaStrength=e.ctx.strength;$$("#batnaSeg button").forEach(function(x,i){x.className=(i<e.ctx.strength)?"on":""});
@@ -715,48 +792,40 @@
 
   function guided(c,iss){
     var o=[];
-    var fh=c.batnaStrength<=2
-      ?'<p style="color:var(--rose)"><b>Your alternative looks thin ('+c.batnaStrength+'/5).</b> Strengthen it before you push hard, or aggressive asks will not hold. Do your homework first.</p>'
-      :'<p>Alternative strength '+c.batnaStrength+'/5. '+(c.batna?'If this stalls you walk to: '+esc(c.batna)+'. ':'')+'That footing lets you stay patient and say no without panic.</p>';
-    if(c.otherOptions)fh+='<p style="margin-top:6px">Other options in play: '+esc(c.otherOptions)+'. Keep them visible so scarcity never sets your terms.</p>';
-    o.push(panel("◆ Your footing","",fh));
+    var pts=iss.map(function(i){return {my:i.myPriority,th:i.theirPriority,name:i.name};});
+    var bl=bestTrade(pts); if(bl)o.push('<div class="headline">'+bl+'</div>');
+
+    var fh=(c.batnaStrength<=2
+      ?'<p style="color:var(--rose)"><b>Your alternative looks thin ('+c.batnaStrength+'/5).</b> Strengthen it before you push hard, or aggressive asks will not hold.</p>'
+      :'<p><b>Footing '+c.batnaStrength+'/5.</b> '+(c.batna?'If this stalls, you walk to '+esc(c.batna)+'. ':'')+'That lets you stay patient and say no without panic.</p>');
+    fh+='<p style="margin-top:7px"><b>Open as a collaborator.</b> '+(c.collaboratorSignal?esc(c.collaboratorSignal):'Say you want a deal that works for both sides, lay out what you are optimizing for, and ask for theirs.')+'</p>';
+    fh+='<p style="margin-top:7px"><b>Take a beat, then counter.</b> '+(c.theirAnchor?'They likely open near '+esc(c.theirAnchor)+'. ':'')+'Ask '+(c.curiosity?'"'+esc(c.curiosity)+'"':'how they got there')+' before you respond. '+(c.counterAnchor?'Then counter with '+esc(c.counterAnchor)+'.':'Then set an ambitious, defensible counter.')+' <span class="ptag">Workshop</span></p>';
+    o.push(panel("\u25C6 Your opening","",fh));
 
     var tr=iss.filter(function(i){return Math.abs(i.myPriority-i.theirPriority)>=2}),th="";
-    if(tr.length)tr.forEach(function(i){var g=i.myPriority<i.theirPriority;th+='<div class="trade"><b>'+esc(i.name)+'</b>: '+(g?'matters more to them, so a concession is cheap for you and valuable to them.':'matters more to you, reasonable to hold and likely easy for them to grant.')+(i.trial?' <span class="ptag">trial first</span>':'')+'</div>'});
-    else th='<p>No clear trades from the scores yet. Exchange information early to find where priorities differ. That gap is where the deal is built. <span class="ptag">Getting to YES</span></p>';
-    o.push(panel("🤝 Trade map","",th));
+    if(tr.length)tr.forEach(function(i){var g=i.myPriority<i.theirPriority;th+='<div class="trade"><b>'+esc(i.name)+'</b>: '+(g?'matters more to them, so a concession here is cheap for you and valuable to them.':'matters more to you, reasonable to hold and likely easy for them to grant.')+(i.trial?' <span class="ptag">trial first</span>':'')+'</div>'});
+    else th='<p>No clear trades from the scores yet. Share information early to find where priorities differ. That gap is where the deal is built. <span class="ptag">Getting to YES</span></p>';
+    o.push(panel("\uD83E\uDD1D Trade map","",th));
 
-    var ih="";iss.forEach(function(i){ih+='<div style="margin-bottom:8px"><b>'+esc(i.name)+'</b>'+
-      (i.myInterest?'<div style="font-size:12.5px">You: '+esc(i.myInterest)+'</div>':'')+
-      (i.theirInterest?'<div style="font-size:12.5px;color:#6c7d8d">Them: '+esc(i.theirInterest)+'</div>':'<div style="font-size:12.5px;color:var(--rose)">Their interest is blank. Ask before you trade.</div>')+'</div>'});
-    o.push(panel("◎ Interests behind the positions","",ih));
-
-    var ah='<p><b>Take a beat.</b> '+(c.theirAnchor?'They likely open near: '+esc(c.theirAnchor)+'. ':'')+'Before countering, ask '+(c.curiosity?'"'+esc(c.curiosity)+'"':'a genuine question about how they got there')+'. Do not rush to validate their first offer. <span class="ptag">Workshop</span></p>'+
-      '<p style="margin-top:6px"><b>Then counter-anchor.</b> '+(c.counterAnchor?'Open with: '+esc(c.counterAnchor)+'.':'Set an ambitious, defensible counter so focus shifts off their number.')+'</p>';
-    o.push(panel("⚓ Handle the anchor","",ah));
-
-    var sh=c.powerMove
-      ?'<p>You expect: '+esc(c.powerMove)+'</p><p style="margin-top:6px"><b>Turn it, do not absorb it.</b> Name it, correct the framing, or redirect to the issue. If it pokes a gap, acknowledge briefly and move to the adjacent strength.</p>'
-      :'<p>No power move named. Two defaults: if rushed, say you want to give it the consideration it deserves and propose a time. If your credibility is questioned, name one concrete proof point and steer back to terms.</p>';
-    o.push(panel("◐ Shadow check","shadow",sh));
-
-    var tp=[];tp.push(c.collaboratorSignal?esc(c.collaboratorSignal):"I want something that works for both of us, so let me lay out what I am optimizing for and hear yours.");
-    var top=iss.slice().sort(function(a,b){return b.myPriority-a.myPriority})[0];
-    if(top&&top.myInterest)tp.push("On "+esc(top.name)+", the real driver for me is "+esc(top.myInterest)+", so let us solve for that, not just the number.");
-    tp.push("Can we anchor this to a fair standard we can both point to, rather than my figure against yours? <span class=\"ptag\">objective criteria</span>");
+    var tp=[];var top=iss.slice().sort(function(a,b){return b.myPriority-a.myPriority})[0];
+    if(top&&top.myInterest)tp.push("On "+esc(top.name)+", what I am really solving for is "+esc(top.myInterest)+", so let us solve for that, not just the number.");
+    tp.push("Can we anchor this to a fair standard we both point to, rather than my figure against yours? <span class=\"ptag\">objective criteria</span>");
     tp.push("That is below what this supports, so I cannot take it as it stands. I say that with respect, and I want to keep working toward a fit.");
-    var trial=iss.filter(function(i){return i.trial})[0];if(trial)tp.push("On "+esc(trial.name)+", could we run a defined trial and adopt it if it holds? That lowers risk for both of us.");
-    o.push(panel("✦ Honest framing you can use","",'<ul class="clean">'+tp.map(function(t){return "<li>"+t+"</li>"}).join("")+'</ul>'));
+    var trial=iss.filter(function(i){return i.trial})[0];if(trial)tp.push("On "+esc(trial.name)+", could we run a defined trial and adopt it if it holds?");
+    o.push(panel("\u2726 Lines you can use","",'<ul class="clean">'+tp.map(function(t){return "<li>"+t+"</li>"}).join("")+'</ul>'));
 
+    var w=(c.powerMove
+      ?'<p><b>Power move you expect:</b> '+esc(c.powerMove)+'. Turn it, do not absorb it: name it, correct the framing, or redirect to the issue.</p>'
+      :'<p><b>If pressured:</b> say you want to give it the consideration it deserves and propose a time. If your credibility is questioned, name one proof point and steer back to terms.</p>');
     if(state.fairness){
-      var high=iss.filter(function(i){return i.myPriority>=4}).length,lowThem=iss.filter(function(i){return i.theirPriority<=2}).length,fl="";
-      if(high>=iss.length-1&&iss.length>=3)fl='<p>Nearly every issue is high priority for you. If everything is a must-win, the other side has nowhere to land. Pick the two that truly matter and give real ground elsewhere.</p>';
-      if(lowThem>=Math.ceil(iss.length/2))fl+='<p style="margin-top:6px">You rated most issues low priority for them. Pressure-test that by asking, rather than assuming they will not mind.</p>';
-      if(!fl)fl='<p>No obvious one-sidedness in your scores. Keep checking that the other side can see a real win, not just an absence of loss.</p>';
-      o.push(panel("⚑ Fairness flags","amber",fl));
+      var high=iss.filter(function(i){return i.myPriority>=4}).length,lowThem=iss.filter(function(i){return i.theirPriority<=2}).length;
+      if(high>=iss.length-1&&iss.length>=3)w+='<p style="margin-top:7px">Nearly every issue is a must-win for you. If everything is high, the other side has nowhere to land. Pick the two that truly matter and give real ground elsewhere.</p>';
+      if(lowThem>=Math.ceil(iss.length/2))w+='<p style="margin-top:7px">You rated most issues low for them. Test that by asking, rather than assuming.</p>';
     }
-    o.push('<div class="confbar">◷ Guided mode, fully rule-based and inspectable. Connect AI for a deeper read.</div>');
-    o.push('<div><button class="copybtn" id="copyBrief">⧉ Copy prep brief</button></div>');
+    o.push(panel("\u2691 Watch-outs","amber",w));
+
+    o.push('<div class="confbar">\u25F7 Guided mode, rule-based and inspectable. Connect AI for a deeper read.</div>');
+    o.push('<div><button class="copybtn" id="copyBrief">\u29C9 Copy prep brief</button></div>');
     render(o.join(""));wireCopy(c,iss);
   }
 
