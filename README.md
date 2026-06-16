@@ -2,7 +2,7 @@
 
 Negotiation prep for clinical data and R&D deals. A free, browser-based tool that helps you get ready for vendor, CRO, data, and offer conversations. It runs entirely in your browser, and nothing you type leaves the page.
 
-**Live demo:** add your GitHub Pages URL here after you deploy, for example `https://cfl322py.github.io/trial-terms/`
+**Live demo:** https://cfl322py.github.io/trial-terms/
 
 ## What it does
 
