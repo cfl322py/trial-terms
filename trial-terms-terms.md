@@ -1,6 +1,6 @@
 # Terms of Use and Disclaimer
 
-_Last updated: [DATE]_
+_Last updated: 16-Jun-2026_
 
 Trial Terms ("the tool") is a free, browser-based negotiation preparation aid created by Caroline Flessa, MPH. By using the tool, you agree to the following.
 
